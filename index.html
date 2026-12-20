@@ -428,7 +428,9 @@ function today(){
  <p></p>${met.length>=4?`<button class="btn olive wide" id="game">Play</button>`:`<p class="muted">Unlocks after your first session — it only uses words you\u2019ve already met.</p>`}</div>
  <div class="card"><div class="row between"><h3 style="margin:0">This week</h3><div class="dots">${[0,1,2].map(i=>`<i class="${i<sw?'on':''}"></i>`).join('')}</div></div>
  <p class="muted" style="margin:.5em 0 0">${sw>=3?'Goal met. Anything more is a bonus.':'A gentle goal of three short sessions. Any day works.'}</p></div>
- ${L?`<div class="card"><div class="kind">Up next · ${L.lvl} · ${esc(UNIT[L.unit].title)}</div><h3>${esc(L.title)}</h3><p class="muted" style="margin:0">${esc(UNIT[L.unit].cando)}</p></div>`:''}
+ ${L?(()=>{const p=lessonProg(L.id);const pct=Math.round((p.seen+(p.convo?2:0))/(p.total+2)*100);return `<div class="card"><div class="kind">Your lesson · ${L.lvl} · ${esc(UNIT[L.unit].title)}</div><h3>${esc(L.title)}</h3>
+ <div class="bar"><b style="width:${pct}%"></b></div><p class="muted small" style="margin:.5em 0 .8em">${progLine(L.id)}. Daily sessions add a few words at a time.</p>
+ <button class="btn ghost wide" id="finish">${p.seen?'Finish this lesson':'Do the whole lesson'} · about 4 min</button></div>`})():''}
  `}
 
 function path(){
@@ -491,7 +493,7 @@ function words(){
 
 function bind(){
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
- on('start',()=>startSession());on('game',()=>startGame());
+ on('start',()=>startSession());on('finish',()=>{const l=nextLesson();if(l)startSession({lesson:l})});on('game',()=>startGame());
  on('pv-path',()=>{pathView='path';render()});on('pv-prog',()=>{pathView='prog';render()});
  on('quick',()=>startTest('quick'));on('leveltest',()=>startTest('level'));
  on('fc-due',()=>startFlash(null));
@@ -541,22 +543,29 @@ function choose(skill,used,opt={}){
  const rest=c.filter(i=>!mastered(i.id,skill));return rest.length?pick(rest):c.length?pick(c):null}
 /* micro-check: quietly re-test something covered a while ago (incl. mastered items) */
 function microCheck(skill,used){const wk=Date.now()-5*DAY;const c=pool(skill).filter(i=>!used.has(i.id)&&S.seen[i.id]&&srs(i.id,skill).b>=2&&srs(i.id,skill).last<wk);return c.length?pick(c):null}
-function nextNewWord(lesson){const ids=lesson?LESSON[lesson].items:ORDER.filter(id=>!S.lessonsDone[id]&&lvlIdx(LESSON[id].lvl)<=curIdx()).flatMap(id=>LESSON[id].items);return ids.map(id=>ITEMS[id]).find(i=>!S.seen[i.id])||null}
+/* new words come from ONE lesson at a time: the one asked for, or the first unfinished lesson that still has unmet words */
+function nextNewWords(lesson,n){const lids=lesson?[lesson]:ORDER.filter(id=>!S.lessonsDone[id]&&lvlIdx(LESSON[id].lvl)<=curIdx());
+ for(const lid of lids){const un=LESSON[lid].items.map(id=>ITEMS[id]).filter(i=>!S.seen[i.id]);if(un.length)return un.slice(0,n)}return []}
+function lessonProg(lid){const l=LESSON[lid];return {seen:l.items.filter(id=>S.seen[id]).length,total:l.items.length,convo:!!S.convoDone?.[lid],done:!!S.lessonsDone[lid]}}
+function progLine(lid){const p=lessonProg(lid);return `${p.seen} of ${p.total} words met · conversation ${p.convo?'done':'still to do'}`}
 
 const TYPE_SKILL={newword:'vocabulary',listening:'listening',speaking:'speaking',gap:'grammar',convo:'reading'};
 function buildSession(opt={}){
  const plan=opt.lesson?null:S.plan;const used=new Set();const cards=[];
  let types=['newword','listening','speaking','gap','convo'];
+ // a whole lesson in one go: every word it still has (4 to a card), then practice and its conversation
+ if(opt.lesson){const n=Math.ceil(nextNewWords(opt.lesson,99).length/4);types=[...Array(n).fill('newword'),'listening','speaking','gap','convo']}
  if(plan?.lead){const t=Object.keys(TYPE_SKILL).find(x=>TYPE_SKILL[x]===plan.lead);
   // replace the type of the strongest skill with a second card of the lead skill, and put lead cards first
   const strongest=SKILLS.filter(s=>s!==plan.lead&&s!=='vocabulary').sort((a,b)=>estimate(b)-estimate(a))[0];
   const st=Object.keys(TYPE_SKILL).find(x=>TYPE_SKILL[x]===strongest);types=types.filter(x=>x!==st&&x!==t);types=[t,t,...types]}
- if(plan?.extraNew)types=['newword','newword','listening','speaking','convo'];
+ const perCard=opt.lesson?4:plan?.extraNew?4:3;
  const topic=plan?.topics?.[0];
  const lesson=opt.lesson;
  let micro=!lesson&&S.sessions.length>=2;  // one quiet micro-check per session once there is history
  for(const t of types){
-  if(t==='newword'){const w=nextNewWord(lesson);if(w){used.add(w.id);cards.push({t,id:w.id});continue}
+  if(t==='newword'){const ws=nextNewWords(lesson,99).filter(w=>!cards.some(c=>c.ids?.includes(w.id))).slice(0,perCard);
+   if(ws.length){cards.push({t,id:ws[0].id,ids:ws.map(w=>w.id)});continue}
    const r=choose('vocabulary',used,{lesson,topic});if(r){used.add(r.id);cards.push({t:'recall',id:r.id})}continue}
   const sk=TYPE_SKILL[t];
   if(micro&&(t==='listening'||t==='gap')){const m=microCheck(sk,used);if(m){micro=false;used.add(m.id);cards.push({t,id:m.id,micro:true});continue}}
@@ -590,8 +599,11 @@ function mcq(container,correct,opts,onDone){
 function distractors(it,field,n){const same=Object.values(ITEMS).filter(i=>i.kind==='word'&&i.id!==it.id&&allowed(i)&&i[field]!==it[field]);const t=shuffle(same.filter(i=>i.topic===it.topic));const o=shuffle(same.filter(i=>i.topic!==it.topic));return [...t,...o].slice(0,n).map(i=>i[field])}
 
 const CARD={
- newword:{html:(it)=>`<div class="kind">New word</div><div class="spacer"></div><div class="center"><p>${audioBtns(it.it,'m',true)}</p><h1 style="font-size:clamp(30px,8vw,42px)">${esc(it.it)}</h1>${enHTML(it.en,it.lvl).replace('class="en"','class="en big"')}<p class="muted small">${TOPIC_LABEL[it.topic]} · ${it.lvl}</p></div>${nextBtn('Got it')}`,
-  auto:it=>speak(it.it),bind:it=>{$('#next').onclick=()=>{S.seen[it.id]=Date.now();grade(it.id,'vocabulary',true);advance()}}},
+ newword:{html:(it,c)=>{const ws=(c.ids||[it.id]).map(id=>ITEMS[id]);const L=LESSON[it.lesson];
+  return `<div class="kind">${ws.length>1?ws.length+' new words':'New word'} · ${esc(L.title)}</div><p class="muted small">Tap each one to hear it.</p>
+  <div class="card">${ws.map(w=>`<div class="row" style="padding:8px 0;flex-wrap:nowrap">${audioBtns(w.it).replace('class="play ','class="play sm ')}<div style="flex:1"><div class="it">${esc(w.it)}</div>${enHTML(w.en,w.lvl)}</div></div>`).join('')}</div>${nextBtn('Got it')}`},
+  auto:(it,c)=>{const ws=(c.ids||[it.id]).map(id=>ITEMS[id]);(async()=>{for(const w of ws){if(!$('#ov').classList.contains('open')||!sess||sess.cards[sess.i]!==c)return;await speak(w.it);await new Promise(r=>setTimeout(r,500))}})()},
+  bind:(it,c)=>{$('#next').onclick=()=>{for(const id of (c.ids||[it.id])){S.seen[id]=Date.now();grade(id,'vocabulary',true)}advance()}}},
  recall:{html:(it)=>`<div class="kind">Words</div><p>What does this mean?</p><div class="center"><p>${audioBtns(it.it)}</p><h1>${esc(it.it)}</h1></div><div class="opts" id="o"></div><div id="fb"></div>`,
   auto:it=>speak(it.it),bind:it=>{const n=struggling(it.id,'vocabulary')?1:2;mcq($('#o'),it.en,shuffle([it.en,...distractors(it,'en',n)]),ok=>{grade(it.id,'vocabulary',ok);$('#fb').innerHTML=feedback(ok,ok?'':`It means \u201c${esc(it.en)}\u201d.`)+nextBtn();$('#next').onclick=advance})}},
  listening:{html:(it)=>{const st=struggling(it.id,'listening');return `<div class="kind">Listening</div><p>Listen, then choose what you heard.</p><div class="center" style="margin:18px 0">${audioBtns(it.it,'m',true)}</div>${st?`<p class="center"><button class="idk" id="showit">Show me the Italian</button></p>`:''}<div class="opts" id="o"></div><div id="fb"></div>`},
@@ -629,13 +641,15 @@ function endSession(early){
  checkLessons();const r=sess.results;const right=r.filter(x=>x.ok).length;
  S.sessions.push({t:Date.now(),n:r.length,right,lesson:sess.opt.lesson||null});
  const {line,plan}=recommend(r);S.plan=plan;S.lastRec=line;snapshot();save();
- const sw=sessionsThisWeek();
+ const sw=sessionsThisWeek();const lastL=sess.opt.lesson||sess.cards.find(c=>c.t==='newword')&&ITEMS[sess.cards.find(c=>c.t==='newword').id].lesson||nextLesson();const nl=nextLesson();
+ const lessonNote=sess.lessonDone?`<p class="note">Lesson complete: ${esc(sess.lessonDone)}${nl?`<br>Next up: ${esc(LESSON[nl].title)}`:''}</p>`:lastL&&!S.lessonsDone[lastL]?`<p class="muted"><b>${esc(LESSON[lastL].title)}</b>: ${progLine(lastL)}</p>`:'';
+ const again=sess.opt.lesson&&!S.lessonsDone[sess.opt.lesson]?sess.opt:{};
  openOv(`<div class="spacer"></div><div class="center"><h1>${early?'Nice — every card counts.':right>=r.length-1?'Bravo!':'Ben fatto!'}</h1>
- <p class="big">${right} of ${r.length} right</p>${sess.lessonDone?`<p class="note">Lesson complete: ${esc(sess.lessonDone)}</p>`:''}
+ <p class="big">${right} of ${r.length} right</p>${lessonNote}
  <div class="card" style="text-align:left"><b>${esc(line)}</b></div>
  <p class="muted">${sw>=3?'That\u2019s your three for the week. Anything more is a bonus.':`${sw} of 3 gentle sessions this week.`}</p></div>
  <div class="spacer"></div><div class="grid2"><button class="btn" id="again">One more</button><button class="btn ghost" id="done">Done</button></div>`);
- sess=null;$('#again').onclick=()=>startSession();$('#done').onclick=closeOv}
+ sess=null;$('#again').onclick=()=>startSession(again);$('#done').onclick=closeOv}
 
 function recommend(r){
  const est=Object.fromEntries(SKILLS.map(s=>[s,estimate(s)]));
