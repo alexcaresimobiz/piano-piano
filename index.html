@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano piano — Italian</title>
+<meta name="claude:search" content="A gentle Italian learning app for complete beginners, organised by the CEFR scale from A1 to C2. Tap one button for a two-minute session of five cards with audio, speaking, fill-the-gap and mini conversations, plus a daily 60-second word game and spaced-repetition flashcards. Includes a placement test, level tests and a progress view by skill. Like a calmer Duolingo or Babbel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22%23c4572f%22%20stroke%3D%22%23fffaf1%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2222%22%20r%3D%227%22%20fill%3D%22%23e9a23b%22/%3E%3Cpath%20d%3D%22M9%2038c9-7%2017-7%2025-1s16%207%2022-1%22%20fill%3D%22none%22%20stroke%3D%22%23fffaf1%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M12%2049c8-6%2015-6%2023-1s14%206%2019%200%22%20fill%3D%22none%22%20stroke%3D%22%23a9b86a%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#c4572f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piano piano">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f1e4,#1e1a15);--card:light-dark(#fffaf1,#2a241d);--ink:light-dark(#2b2118,#f3e9d8);--soft:light-dark(#6e5f4f,#bfae97);
+--terra:light-dark(#c4572f,#e07a52);--terra2:light-dark(#a8441f,#f08f68);--olive:light-dark(#5f6b2d,#a9b86a);--olivebg:light-dark(#e7e8cf,#343a22);
+--line:light-dark(#e6d9c3,#3d352b);--sun:light-dark(#e9a23b,#d9973a);--onterra:#fffaf1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Josefin Sans",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,8vw,44px)}h2{font-size:26px}h3{font-size:20px}
+p{margin:.3em 0 .8em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.it{font-weight:800;font-size:1.25em;color:var(--ink)}
+.en{color:var(--soft)}
+.muted{color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--olivebg);color:var(--olive);vertical-align:middle}
+.tag.stretch{background:var(--sun);color:#2b2118}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:14px;background:var(--terra);color:var(--onterra);font-weight:800}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--terra2);border:2px solid var(--terra)}
+.btn.olive{background:var(--olive);color:var(--onterra)}
+.btn.wide{width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+/* tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{padding:10px 0 12px;font-weight:800;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px}
+nav.tabs button[aria-selected=true]{color:var(--terra2)}
+nav.tabs svg{width:24px;height:24px}
+/* hero */
+.hero{margin:-16px -16px 16px;background:var(--terra);color:var(--onterra);padding:18px 16px 0;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:"Josefin Sans",Nunito,sans-serif;font-weight:700;font-size:24px;color:var(--onterra)}.brand svg{width:40px;height:40px;flex:none}
+.hero h1{color:var(--onterra);margin-top:6px}
+.hero .lvl{background:rgba(255,250,241,.2);color:var(--onterra);font-weight:800;padding:4px 12px;border-radius:99px;font-size:15px}
+.hero svg.land{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto}
+.start{display:block;width:100%;max-width:420px;margin:6px auto 18px;padding:22px;border-radius:24px;background:var(--onterra);color:var(--terra2);font-family:"Josefin Sans",sans-serif;font-size:30px;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.start small{display:block;font-family:Nunito,sans-serif;font-size:15px;color:var(--soft);font-weight:700;margin-top:4px}
+.dots{display:flex;gap:8px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--olive);display:block}.dots i.on{background:var(--olive)}
+/* overlay session */
+#ov{position:fixed;inset:0;background:var(--bg);z-index:10;overflow:auto;display:none}
+#ov.open{display:block}
+#ov .wrap{max-width:600px;margin:0 auto;padding:16px 16px 40px;min-height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}.prog b{display:block;height:100%;background:var(--olive);border-radius:99px;transition:width .3s}
+.x{width:44px;height:44px;border-radius:50%;font-size:22px;color:var(--soft)}
+.kind{font-weight:800;color:var(--olive);font-size:14px;margin-bottom:6px}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.opt.ok{border-color:var(--olive);background:var(--olivebg)}
+.opt.no{border-color:var(--terra);opacity:.75}
+.opt:disabled{cursor:default}
+.idk{color:var(--soft);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.audio{display:inline-flex;gap:8px;align-items:center}
+.play{width:52px;height:52px;border-radius:50%;background:var(--terra);color:var(--onterra);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.play.sm{width:40px;height:40px;min-height:40px}
+.play.slow{background:var(--olivebg);color:var(--olive)}
+.play svg{width:22px;height:22px}
+.bigplay{width:84px;height:84px}.bigplay svg{width:34px;height:34px}
+.feedback{padding:14px;border-radius:14px;margin:8px 0;font-weight:700}
+.feedback.good{background:var(--olivebg);color:var(--olive)}
+.feedback.bad{background:color-mix(in srgb,var(--terra) 15%,transparent);color:var(--terra2)}
+.spacer{flex:1}
+.bubbles{display:grid;gap:10px;margin:12px 0}
+.bub{max-width:85%;padding:10px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.bub.r{justify-self:end;background:var(--olivebg);border-color:transparent}
+.bub.now{outline:3px solid var(--sun)}
+.gap{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--terra);text-align:center;color:var(--terra2)}
+.chip{padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800}
+.chip.used{opacity:.3}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar b{display:block;height:100%;background:var(--olive)}
+.bar.t b{background:var(--terra)}
+.sk{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-weight:700}
+.sk span:last-child{text-align:right;font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{border-radius:11px;font-weight:800;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.unit{display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.unit .n{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--olivebg);color:var(--olive);font-family:"Josefin Sans"}
+.unit .n.done{background:var(--olive);color:var(--onterra)}
+.lock{opacity:.55}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+ul.clean li:last-child{border:0}
+.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{padding:14px 10px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;min-height:64px}
+.tile.sel{border-color:var(--sun)}.tile.gone{visibility:hidden}.tile.wrong{border-color:var(--terra)}
+.timer{font-family:"Josefin Sans";font-size:28px;font-weight:700;color:var(--terra2)}
+.mic{width:84px;height:84px;border-radius:50%;background:var(--olive);color:var(--onterra);display:inline-flex;align-items:center;justify-content:center}
+.mic.on{background:var(--terra);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.note{background:var(--olivebg);color:var(--olive);padding:10px 14px;border-radius:12px;font-weight:700;font-size:15px}
+textarea{width:100%;font:16px/1.4 ui-monospace,monospace;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+.center{text-align:center}
+.big{font-size:22px}
+.compare{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;align-items:center;margin:10px 0}
+.compare .bar{height:9px}
+.small{font-size:14px}
+</style>
+</head>
+<body>
+<main id="app"><p>Loading…</p></main>
+<nav class="tabs" role="tablist" id="tabs">
+ <button role="tab" id="tab-today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Today</button>
+ <button role="tab" id="tab-path" data-tab="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20c4-1 4-6 8-7s4-6 8-9"/><circle cx="4" cy="20" r="1.5"/><circle cx="12" cy="13" r="1.5"/><circle cx="20" cy="4" r="1.5"/></svg>Path</button>
+ <button role="tab" id="tab-words" data-tab="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="15" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Words</button>
+</nav>
+<div id="ov" role="dialog" aria-modal="true"><div class="wrap" id="ovw"></div></div>
+
+<script>
+{
+/* =========================================================
+   CONTENT — every item carries its CEFR level (lvl)
+   ========================================================= */
+const LEVELS=['A1','A2','B1','B2','C1','C2'];
+const LEVEL_NAMES={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper intermediate',C1:'Advanced',C2:'Mastery'};
+const SKILLS=['listening','reading','speaking','vocabulary','grammar'];
+const SKILL_LABEL={listening:'Listening',reading:'Reading',speaking:'Speaking',vocabulary:'Vocabulary',grammar:'Grammar'};
+const TOPIC_LABEL={greetings:'Greetings',family:'Family',bar:'At the bar',directions:'Directions',routine:'Your day',likes:'Food & football',past:'Past tense'};
+
+/* Units. Words: [id, italian, english, speakFriendly(bool)]. Dialogue lines: [g, it, en] where g = 'f' woman / 'm' man.
+   Gaps: [sentence with ___, answer, [wrong options], english]. */
+const UNITS=[
+{id:'u1',lvl:'A1',topic:'greetings',title:'Ciao! Mi presento',cando:'I can greet people, say my name and say a little about where my family is from.',
+ lessons:[
+ {id:'u1l1',title:'Ciao, mi chiamo…',
+  words:[['ciao','ciao','hi / bye'],['buongiorno','buongiorno','good morning'],['buonasera','buonasera','good evening'],['michiamo','Mi chiamo Alex.','My name is Alex.'],['cometichiami','Come ti chiami?','What\u2019s your name?'],['piacere','Piacere!','Nice to meet you!'],['grazie','grazie','thank you'],['arrivederci','arrivederci','goodbye']],
+  dialogue:{title:'Meeting someone at a party',lines:[['f','Ciao! Come ti chiami?','Hi! What\u2019s your name?'],['m','Ciao, mi chiamo Alex. E tu?','Hi, my name is Alex. And you?'],['f','Mi chiamo Sara. Piacere!','My name is Sara. Nice to meet you!'],['m','Piacere mio!','The pleasure is mine!']],
+   q:{p:'What is the woman called?',a:'Sara',o:['Alex','Maria']}},
+  gaps:[['Mi ___ Alex.','chiamo',['chiami','sono'],'My name is Alex.'],['Come ti ___?','chiami',['chiamo','stai'],'What\u2019s your name?']]},
+ {id:'u1l2',title:'Come stai?',
+  words:[['comestai','Come stai?','How are you?'],['stobene','Sto bene, grazie.','I\u2019m well, thanks.'],['etu','E tu?','And you?'],['famiglia_it','La mia famiglia è italiana.','My family is Italian.'],['unpo','Parlo un po\u2019 di italiano.','I speak a little Italian.'],['noncapisco','Non capisco.','I don\u2019t understand.'],['piano','Piano, per favore.','Slowly, please.'],['perfavore','per favore','please']],
+  dialogue:{title:'A chat in a piazza',lines:[['f','Buonasera! Come stai?','Good evening! How are you?'],['m','Sto bene, grazie. E tu?','I\u2019m well, thanks. And you?'],['f','Benissimo! Sei italiano?','Very well! Are you Italian?'],['m','No, ma la mia famiglia è italiana.','No, but my family is Italian.'],['f','Che bello! Parli italiano?','How lovely! Do you speak Italian?'],['m','Un po\u2019. Piano, per favore!','A little. Slowly, please!']],
+   q:{p:'What does he ask her to do?',a:'Speak slowly',o:['Speak English','Repeat his name']}},
+  gaps:[['Sto ___, grazie.','bene',['buono','stai'],'I\u2019m well, thanks.'],['La mia famiglia ___ italiana.','è',['sono','sei'],'My family is Italian.'],['Parlo un po\u2019 ___ italiano.','di',['a','il'],'I speak a little Italian.']]}
+ ]},
+{id:'u2',lvl:'A1',topic:'family',title:'La mia famiglia',cando:'I can introduce my family and say who people are.',
+ lessons:[
+ {id:'u2l1',title:'Questa è mia moglie',
+  words:[['moglie','la moglie','the wife'],['marito','il marito','the husband'],['madre','la madre','the mother'],['padre','il padre','the father'],['nonno','il nonno','the grandfather'],['nonna','la nonna','the grandmother'],['questamoglie','Questa è mia moglie.','This is my wife.'],['genitori','i genitori','the parents']],
+  dialogue:{title:'Looking at old family photos',lines:[['f','Chi è questo?','Who is this?'],['m','È mio nonno. Era italiano.','It\u2019s my grandfather. He was Italian.'],['f','E questa signora?','And this lady?'],['m','È mia nonna. Cucinava benissimo!','It\u2019s my grandmother. She cooked really well!']],
+   q:{p:'Who is in the first photo?',a:'His grandfather',o:['His father','His brother']}},
+  gaps:[['Questa è ___ moglie.','mia',['mio','il'],'This is my wife.'],['È ___ nonno.','mio',['mia','la'],'He\u2019s my grandfather.']]},
+ {id:'u2l2',title:'Fratelli e sorelle',
+  words:[['fratello','il fratello','the brother'],['sorella','la sorella','the sister'],['figlio','il figlio','the son'],['figlia','la figlia','the daughter'],['hai_fratelli','Hai fratelli?','Do you have brothers and sisters?'],['ho','Ho una sorella.','I have a sister.'],['quantianni','Quanti anni hai?','How old are you?'],['sposato','Sono sposato.','I\u2019m married. (said by a man)']],
+  dialogue:{title:'Getting to know a neighbour',lines:[['f','Hai fratelli o sorelle?','Do you have brothers or sisters?'],['m','Sì, ho una sorella. E tu?','Yes, I have a sister. And you?'],['f','Io ho due fratelli. Sei sposato?','I have two brothers. Are you married?'],['m','Sì, questa è mia moglie.','Yes, this is my wife.']],
+   q:{p:'How many brothers does the woman have?',a:'Two',o:['One','None']}},
+  gaps:[['Ho ___ sorella.','una',['un','uno'],'I have a sister.'],['Quanti anni ___?','hai',['ho','sei'],'How old are you?'],['Io ho due ___.','fratelli',['fratello','sorella'],'I have two brothers.']]}
+ ]},
+{id:'u3',lvl:'A1',topic:'bar',title:'Al bar',cando:'I can order a drink and a snack at a bar and pay for it.',
+ lessons:[
+ {id:'u3l1',title:'Un caffè, per favore',
+  words:[['caffe','un caffè','an espresso'],['cappuccino','un cappuccino','a cappuccino'],['cornetto','un cornetto','a croissant'],['acqua','un\u2019acqua frizzante','a sparkling water'],['vorrei','Vorrei un caffè.','I\u2019d like an espresso.'],['quante','Quant\u2019è?','How much is it?'],['ecco','Ecco.','Here you are.'],['albanco','al banco','at the counter']],
+  dialogue:{title:'Morning coffee',lines:[['f','Buongiorno! Cosa prende?','Good morning! What will you have?'],['m','Un caffè e un cornetto, per favore.','An espresso and a croissant, please.'],['f','Ecco a lei. Altro?','Here you are. Anything else?'],['m','No, grazie. Quant\u2019è?','No, thanks. How much is it?'],['f','Due euro e cinquanta.','Two euros fifty.']],
+   q:{p:'How much does he pay?',a:'€2.50',o:['€5.20','€1.50']}},
+  gaps:[['___ un caffè, per favore.','Vorrei',['Vuoi','Sono'],'I\u2019d like an espresso, please.'],['Un caffè ___ un cornetto.','e',['è','o'],'An espresso and a croissant.']]},
+ {id:'u3l2',title:'Un aperitivo',
+  words:[['birra','una birra','a beer'],['vino','un bicchiere di vino rosso','a glass of red wine'],['prendo','Prendo una birra.','I\u2019ll have a beer.'],['perme','Per me…','For me…'],['conto','il conto','the bill'],['salute','Salute!','Cheers!'],['amore','amore','love / darling'],['cosaprendi','Cosa prendi?','What are you having?']],
+  dialogue:{title:'Aperitivo with your wife',lines:[['f','Cosa prendi, amore?','What are you having, darling?'],['m','Prendo una birra. E tu?','I\u2019ll have a beer. And you?'],['f','Per me un bicchiere di vino rosso.','A glass of red wine for me.'],['m','Perfetto. Salute!','Perfect. Cheers!']],
+   q:{p:'What does she order?',a:'Red wine',o:['A beer','Sparkling water']}},
+  gaps:[['Prendo ___ birra.','una',['un','uno'],'I\u2019ll have a beer.'],['Il ___, per favore.','conto',['caffè','vino'],'The bill, please.'],['Per ___ un bicchiere di vino.','me',['mi','io'],'A glass of wine for me.']]}
+ ]},
+{id:'u4',lvl:'A1',topic:'directions',title:'Dov\u2019è…?',cando:'I can ask where something is and understand simple directions.',
+ lessons:[
+ {id:'u4l1',title:'Scusi, dov\u2019è la stazione?',
+  words:[['scusi','Scusi…','Excuse me… (polite)'],['dove','Dov\u2019è la stazione?','Where is the station?'],['stazione','la stazione','the station'],['destra','a destra','on the right'],['sinistra','a sinistra','on the left'],['dritto','sempre dritto','straight on'],['vicino','vicino','near'],['lontano','lontano','far']],
+  dialogue:{title:'Finding the station',lines:[['m','Scusi, dov\u2019è la stazione?','Excuse me, where is the station?'],['f','Vada sempre dritto, poi giri a destra.','Go straight on, then turn right.'],['m','È lontano?','Is it far?'],['f','No, è vicino. Cinque minuti a piedi.','No, it\u2019s near. Five minutes on foot.'],['m','Grazie mille!','Thanks a lot!']],
+   q:{p:'Where does he turn?',a:'Right',o:['Left','He doesn\u2019t turn']}},
+  gaps:[['Scusi, dov\u2019___ la stazione?','è',['e','sono'],'Excuse me, where is the station?'],['Giri a ___.','destra',['dritto','vicino'],'Turn right.']]},
+ {id:'u4l2',title:'C\u2019è un bagno?',
+  words:[['ce','C\u2019è una farmacia qui vicino?','Is there a pharmacy near here?'],['farmacia','la farmacia','the pharmacy'],['bagno','il bagno','the toilet / bathroom'],['piazza','la piazza','the square'],['qui','qui','here'],['grazie_mille','Grazie mille!','Thanks a lot!'],['prego','Prego.','You\u2019re welcome.'],['strada','la prima strada','the first street']],
+  dialogue:{title:'Looking for a pharmacy',lines:[['m','Scusi, c\u2019è una farmacia qui vicino?','Excuse me, is there a pharmacy near here?'],['m','Sì, in piazza. Prenda la prima strada a sinistra.','Yes, in the square. Take the first street on the left.'],['m','Grazie mille!','Thanks a lot!'],['m','Prego!','You\u2019re welcome!']],
+   q:{p:'Where is the pharmacy?',a:'In the square',o:['Next to the station','Far away']}},
+  gaps:[['C\u2019___ una farmacia qui vicino?','è',['sono','ha'],'Is there a pharmacy near here?'],['La prima strada a ___.','sinistra',['sempre','piazza'],'The first street on the left.']]}
+ ]},
+{id:'u5',lvl:'A1',topic:'routine',title:'La mia giornata',cando:'I can say what I do during a normal day and when.',
+ lessons:[
+ {id:'u5l1',title:'La mattina',
+  words:[['misveglio','Mi sveglio alle sette.','I wake up at seven.'],['colazione','Faccio colazione.','I have breakfast.'],['lavoro','Lavoro.','I work.'],['mattina','la mattina','in the morning'],['pomeriggio','il pomeriggio','in the afternoon'],['sera','la sera','in the evening'],['oggi','oggi','today'],['poi','poi','then']],
+  dialogue:{title:'Planning the day at breakfast',lines:[['f','Che cosa fai oggi?','What are you doing today?'],['m','La mattina lavoro, poi pranzo con un collega.','In the morning I work, then I have lunch with a colleague.'],['f','E il pomeriggio?','And in the afternoon?'],['m','Lavoro ancora. Torno a casa alle sei.','I work again. I get home at six.']],
+   q:{p:'When does he get home?',a:'At six',o:['At seven','At midday']}},
+  gaps:[['Mi ___ alle sette.','sveglio',['svegli','sveglia'],'I wake up at seven.'],['Faccio ___.','colazione',['lavoro','sera'],'I have breakfast.']]},
+ {id:'u5l2',title:'La sera',
+  words:[['ceno','Ceno alle otto.','I have dinner at eight.'],['stasera','stasera','this evening'],['guardo','Guardo la partita.','I watch the match.'],['letto','Vado a letto.','I go to bed.'],['casa','a casa','at home'],['ancora','ancora','again / still'],['chefai','Che cosa fai stasera?','What are you doing this evening?'],['tardi','tardi','late']],
+  dialogue:{title:'Evening plans with your wife',lines:[['f','Che cosa fai stasera?','What are you doing this evening?'],['m','Ceno con te, poi guardo la partita.','I\u2019m having dinner with you, then I\u2019m watching the match.'],['f','Ancora calcio?','Football again?'],['m','Sì, gioca l\u2019Italia!','Yes, Italy are playing!']],
+   q:{p:'What is he watching tonight?',a:'A football match',o:['A film','The news']}},
+  gaps:[['___ alle otto.','Ceno',['Ceni','Cena'],'I have dinner at eight.'],['Vado a ___.','letto',['casa','sera'],'I go to bed.'],['Guardo la ___.','partita',['calcio','stasera'],'I watch the match.']]}
+ ]},
+{id:'u6',lvl:'A1',topic:'likes',title:'Mi piace!',cando:'I can say what I like and order a simple meal at a restaurant.',
+ lessons:[
+ {id:'u6l1',title:'Una cena per due',
+  words:[['tavolo','Un tavolo per due, per favore.','A table for two, please.'],['menu','il menù','the menu'],['mipiace','Mi piace la pasta.','I like pasta.'],['nonmipiace','Non mi piace il pesce.','I don\u2019t like fish.'],['buonissimo','Buonissimo!','Delicious!'],['ilconto','Il conto, per favore.','The bill, please.'],['tesoro','tesoro','darling (lit. treasure)'],['dolce','il dolce','the dessert']],
+  dialogue:{title:'Dinner out with your wife',lines:[['m','Buonasera. Un tavolo per due, per favore.','Good evening. A table for two, please.'],['f','Cosa prendi, tesoro?','What are you having, darling?'],['m','Gli spaghetti. Mi piace la pasta!','The spaghetti. I like pasta!'],['f','Io prendo la pizza. E poi un dolce?','I\u2019ll have the pizza. And then a dessert?'],['m','Sì! Buonissimo!','Yes! Delicious!']],
+   q:{p:'What does she order?',a:'Pizza',o:['Spaghetti','Fish']}},
+  gaps:[['Mi ___ la pasta.','piace',['piaci','piacciono'],'I like pasta.'],['Un tavolo ___ due.','per',['di','a'],'A table for two.']]},
+ {id:'u6l2',title:'Calcio e viaggi',
+  words:[['calcio','il calcio','football'],['partita','la partita','the match'],['squadra','la squadra','the team'],['tifo','Tifo per l\u2019Italia.','I support Italy.'],['viaggiare','Mi piace viaggiare.','I like travelling.'],['italia','l\u2019Italia','Italy'],['bello','Che bello!','How lovely!'],['forza','Forza Italia!','Come on Italy!']],
+  dialogue:{title:'Football talk in a bar',lines:[['m','Ti piace il calcio?','Do you like football?'],['m','Sì, moltissimo! Tifo per l\u2019Italia.','Yes, very much! I support Italy.'],['m','Stasera c\u2019è la partita al bar.','Tonight the match is on at the bar.'],['m','Perfetto! Forza Italia!','Perfect! Come on Italy!']],
+   q:{p:'Where is the match being shown tonight?',a:'At the bar',o:['At home','At the stadium']}},
+  gaps:[['Ti ___ il calcio?','piace',['piaci','piacere'],'Do you like football?'],['Tifo ___ l\u2019Italia.','per',['a','di'],'I support Italy.'],['Mi piace ___.','viaggiare',['viaggio','viaggi'],'I like travelling.']]}
+ ]},
+/* A2 — available early only as a STRETCH goal */
+{id:'a2u1',lvl:'A2',topic:'past',title:'Ieri…',cando:'I can say what I did yesterday and last weekend.',
+ lessons:[
+ {id:'a2u1l1',title:'Che cosa hai fatto?',
+  words:[['homangiato','Ho mangiato la pizza.','I ate pizza.'],['sonoandato','Sono andato al mare.','I went to the seaside. (man)'],['hovisto','Ho visto la partita.','I watched the match.'],['ieri','ieri','yesterday'],['ierisera','ieri sera','last night'],['weekend','il fine settimana','the weekend'],['abbiamocenato','Abbiamo cenato fuori.','We had dinner out.'],['statobello','È stato bellissimo.','It was wonderful.']],
+  dialogue:{title:'Monday morning with your wife',lines:[['f','Che cosa hai fatto ieri sera?','What did you do last night?'],['m','Ho visto la partita con un amico.','I watched the match with a friend.'],['f','E chi ha vinto?','And who won?'],['m','L\u2019Italia! È stato bellissimo.','Italy! It was wonderful.']],
+   q:{p:'Who won the match?',a:'Italy',o:['Nobody','The other team']}},
+  gaps:[['Ieri ___ mangiato la pizza.','ho',['sono','è'],'Yesterday I ate pizza.'],['___ andato al mare.','Sono',['Ho','Hai'],'I went to the seaside.'],['Abbiamo ___ fuori.','cenato',['cena','ceniamo'],'We had dinner out.']]}
+ ]}
+];
+/* Roadmap can-do statements for later levels (content not built yet) */
+const ROADMAP={A2:['Talk about what you did yesterday (stretch unit ready)','Shop for clothes and food','Book a hotel and a train ticket','Describe your home and your town','Make plans with friends'],
+B1:['Tell a story about a trip','Explain why you like or dislike something','Deal with problems when travelling','Talk about plans, hopes and ambitions'],
+B2:['Follow a football commentary','Argue a point of view','Understand most TV and films','Talk easily with family in Italy'],
+C1:['Express yourself fluently and spontaneously','Understand long, complex texts','Use Italian for work'],
+C2:['Understand virtually everything heard or read','Express fine shades of meaning']};
+
+/* ---- flatten content into tagged items ---- */
+const ITEMS={};      // id -> item
+const ORDER=[];      // lesson order
+for(const u of UNITS){for(const l of u.lessons){ORDER.push(l.id);l.unit=u.id;l.lvl=u.lvl;l.topic=u.topic;
+ l.items=[];
+ for(const [id,it,en] of l.words){const x={id:'w_'+id,kind:'word',it,en,lvl:u.lvl,topic:u.topic,unit:u.id,lesson:l.id};ITEMS[x.id]=x;l.items.push(x.id)}
+ l.gapIds=[];l.gaps.forEach((g,i)=>{const x={id:'g_'+l.id+'_'+i,kind:'gap',it:g[0],ans:g[1],wrong:g[2],en:g[3],lvl:u.lvl,topic:u.topic,unit:u.id,lesson:l.id};ITEMS[x.id]=x;l.gapIds.push(x.id)});
+ const d={id:'d_'+l.id,kind:'dialogue',...l.dialogue,lvl:u.lvl,topic:u.topic,unit:u.id,lesson:l.id};ITEMS[d.id]=d;l.dId=d.id;
+}}
+const LESSON=Object.fromEntries(UNITS.flatMap(u=>u.lessons.map(l=>[l.id,l])));
+const UNIT=Object.fromEntries(UNITS.map(u=>[u.id,u]));
+
+/* Placement test: 15 questions, tagged by skill and level */
+const PLACEMENT=[
+ {s:'listening',l:'A1',audio:'Buongiorno, come sta?',p:'What did you hear?',a:'Good morning, how are you?',o:['Good evening, see you soon','Good morning, where are you?']},
+ {s:'listening',l:'A1',audio:'Vorrei un caffè, per favore.',p:'What did you hear?',a:'I\u2019d like a coffee, please.',o:['I don\u2019t like coffee.','Is there a café near here?']},
+ {s:'listening',l:'A2',audio:'Ieri sera siamo andati al ristorante con i miei genitori.',p:'What did you hear?',a:'Last night we went to a restaurant with my parents.',o:['Tonight we\u2019re going to a restaurant with my parents.','Yesterday my parents cooked dinner at home.']},
+ {s:'listening',l:'B1',audio:'Non sono potuto venire perché il treno era in ritardo.',p:'What did you hear?',a:'I couldn\u2019t come because the train was late.',o:['I came by train because it was quicker.','I can\u2019t come tomorrow because of a train strike.']},
+ {s:'reading',l:'A1',text:'Mi chiamo Marco. Ho due figli e una figlia.',p:'How many children does Marco have?',a:'Three',o:['Two','One']},
+ {s:'reading',l:'A1',text:'CHIUSO LA DOMENICA',p:'What does this sign tell you?',a:'Closed on Sundays',o:['Open on Sundays','Closed for lunch']},
+ {s:'reading',l:'A2',text:'Il museo è aperto dal martedì al sabato, dalle 9 alle 18.',p:'When can you NOT visit the museum?',a:'On Monday',o:['On Tuesday at 10','On Saturday at 17']},
+ {s:'reading',l:'B1',text:'Nonostante la pioggia, la partita si è giocata regolarmente.',p:'What happened?',a:'The match went ahead despite the rain.',o:['The match was cancelled because of rain.','It rained after the match finished.']},
+ {s:'vocabulary',l:'A1',it:'la moglie',p:'What does this mean?',a:'the wife',o:['the mother','the daughter']},
+ {s:'vocabulary',l:'A1',it:'a sinistra',p:'What does this mean?',a:'on the left',o:['on the right','straight on']},
+ {s:'vocabulary',l:'A2',it:'il fine settimana',p:'What does this mean?',a:'the weekend',o:['the end of the month','the week before']},
+ {s:'vocabulary',l:'B1',it:'il colloquio di lavoro',p:'What does this mean?',a:'the job interview',o:['the work colleague','the office meeting room']},
+ {s:'grammar',l:'A1',it:'Io ___ Alex.',p:'Choose the missing word.',a:'sono',o:['sei','siamo']},
+ {s:'grammar',l:'A2',it:'Ieri ___ al mare.',p:'Choose the missing words.',a:'sono andato',o:['vado','andrò']},
+ {s:'grammar',l:'B1',it:'Penso che lui ___ ragione.',p:'Choose the missing word.',a:'abbia',o:['avere','abbiamo']}
+];
+const PLACE_MAX={listening:2.8,reading:2.8,vocabulary:2.8,grammar:2.8};
+
+/* =========================================================
+   STATE (saved in this browser; mirrored to your private
+   artifact storage when the page runs on claude.ai)
+   ========================================================= */
+const KEY='piano-piano-italian-v1';
+const DAY=864e5;
+const blank=()=>({v:1,created:Date.now(),updated:Date.now(),onboarded:false,level:'A1',placement:null,
+ srs:{},seen:{},lessonsDone:{},stats:{skill:{},topic:{}},sessions:[],history:[],plan:null,lastRec:'',
+ tests:[],quickPassed:{},games:[]});
+let S=load();
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.v===1)return Object.assign(blank(),r)}catch(e){}return blank()}
+let saveT=null,remote=null;
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ clearTimeout(saveT);saveT=setTimeout(pushRemote,1500)}
+async function pushRemote(){if(!remote)return;try{await remote.ref.set({json:JSON.stringify(S),updated:S.updated})}catch(e){}}
+async function initRemote(){try{if(!window.claude?.use)return;const db=await claude.use('db');const user=await claude.use('user');if(!db||!user)return;
+ const id=await user.id();if(!id)return;const ref=db.doc('data/users/'+id+'/progress/main');remote={ref};
+ const snap=await ref.get();if(snap.exists){const d=snap.data();if(d.updated>S.updated){const r=JSON.parse(d.json);if(r&&r.v===1){S=Object.assign(blank(),r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}}}
+ else if(S.onboarded)pushRemote();}catch(e){}}
+
+const lvlIdx=l=>LEVELS.indexOf(l);
+const curIdx=()=>lvlIdx(S.level);
+const allowed=it=>lvlIdx(it.lvl)<=curIdx();          // never above level unless stretch
+const isStretch=it=>lvlIdx(it.lvl)>curIdx();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);const w=(d.getDay()+6)%7;return d.getTime()-w*DAY};
+/* English fades: shown at A1/A2, tap-to-reveal at B1, hidden from B2 */
+const enMode=lvl=>{const i=lvlIdx(lvl||S.level);return i<=1?'show':i===2?'tap':'hide'};
+function enHTML(en,lvl){const m=enMode(lvl);if(m==='show')return `<div class="en">${esc(en)}</div>`;if(m==='tap')return `<button class="idk reveal" data-en="${esc(en)}">Show English</button>`;return ''}
+
+/* ---- spaced repetition (Leitner boxes per item+skill) ---- */
+const INTERVAL=[0,1,2,4,8,16,32]; // days per box
+const k=(id,skill)=>id+'|'+skill;
+function srs(id,skill){return S.srs[k(id,skill)]||{b:0,due:0,r:0,w:0,ws:0,last:0}}
+function grade(id,skill,ok,weight=1){const it=ITEMS[id];const key=k(id,skill);const s=Object.assign({},srs(id,skill));
+ const now=Date.now();
+ if(ok){s.b=Math.min(6,s.b+(weight>1?2:1));s.r++;s.ws=0;s.due=now+INTERVAL[s.b]*DAY-36e5}
+ else{s.b=Math.max(0,s.b-2);s.w++;s.ws++;s.due=now}   // wrong: back next session, in smaller steps
+ s.last=now;S.srs[key]=s;
+ const st=S.stats;(st.skill[skill]??={c:0,n:0});st.skill[skill].n++;if(ok)st.skill[skill].c++;
+ if(it){(st.topic[it.topic]??={c:0,n:0});st.topic[it.topic].n++;if(ok)st.topic[it.topic].c++;
+  (st.topic[it.topic][skill]??={c:0,n:0});st.topic[it.topic][skill].n++;if(ok)st.topic[it.topic][skill].c++}
+ if(sess)sess.results.push({id,skill,ok,topic:it?.topic});
+}
+const mastered=(id,skill)=>srs(id,skill).b>=4;
+const struggling=(id,skill)=>srs(id,skill).ws>=1&&srs(id,skill).w>=2;
+
+/* which skills each item can be practised in */
+function skillsFor(it){if(it.kind==='word')return it.it.split(' ').length>1?['vocabulary','listening','speaking']:['vocabulary','listening','speaking'];
+ if(it.kind==='gap')return['grammar'];if(it.kind==='dialogue')return['reading'];return[]}
+/* ---- estimates ---- */
+function levelItems(lvl){return Object.values(ITEMS).filter(i=>i.lvl===lvl)}
+function mastery(skill,lvl){const its=levelItems(lvl).filter(i=>skillsFor(i).includes(skill));if(!its.length)return 0;
+ return its.reduce((a,i)=>a+Math.min(srs(i.id,skill).b,4)/4,0)/its.length}
+function skillAttempts(skill){return S.stats.skill[skill]?.n||0}
+function estimate(skill){const base=curIdx();const m=base+mastery(skill,S.level)*0.99;
+ const p=S.placement?.[skill];if(p==null)return m;
+ return skillAttempts(skill)>=12?Math.max(m,Math.min(p,base+0.99)*0.5+m*0.5):Math.max(p,m)}
+function levelPct(){return Math.round(SKILLS.reduce((a,s)=>a+mastery(s,S.level),0)/SKILLS.length*100)}
+const vLabel=v=>{const i=Math.min(5,Math.floor(v));return {lvl:LEVELS[i],pct:Math.round((v-i)*100)}};
+function wordsKnown(){return Object.values(ITEMS).filter(i=>i.kind==='word'&&srs(i.id,'vocabulary').b>=2).length}
+function sessionsThisWeek(){const w=weekStart();return S.sessions.filter(s=>s.t>=w).length}
+function snapshot(){const d=today0();const sk=Object.fromEntries(SKILLS.map(s=>[s,+estimate(s).toFixed(3)]));
+ const last=S.history[S.history.length-1];if(last&&last.t===d)last.sk=sk;else S.history.push({t:d,sk})}
+
+/* ---- audio: slow, clear Italian; women's lines in a woman's voice ---- */
+const FEMALE=/alice|federica|paola|elsa|isabella|emma|bianca|carla|giorgia|silvia|chiara|martina|francesca|valentina|elena|google italiano|female|donna/i;
+const MALE=/luca|cosimo|diego|giorgio|benigno|calogero|marco|giuseppe|paolo|pietro|riccardo|gianni|male|uomo/i;
+let V={f:null,m:null,ok:false,samef:false};let tts=null;
+function loadVoices(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));
+ if(!vs.length)return;const f=vs.find(v=>FEMALE.test(v.name)&&!/male/i.test(v.name.replace(/female/i,'')))||null;const m=vs.find(v=>MALE.test(v.name))||null;
+ V.f=f||vs.find(v=>v!==m)||vs[0];V.m=m||vs.find(v=>v!==V.f)||vs[0];V.same=V.f===V.m;V.ok=true;V.fGuess=!f;V.mGuess=!m}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+let speakingBtn=null;
+function speak(text,g='m',rate=0.8){return new Promise(res=>{
+ if(V.ok){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.voice=g==='f'?V.f:V.m;u.rate=rate;
+  u.pitch=V.same?(g==='f'?1.25:0.8):1;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,12000+text.length*120);return}
+ if(tts){tts.speak(text,{language:'it',rate:Math.max(0.7,rate),voice:g==='f'?'airy':'rounded'}).then(res,res);return}
+ if(!speak.warned){speak.warned=1;toast('No Italian voice found on this device. Try Chrome or Safari, or add an Italian voice in your phone\u2019s settings.')}res()})}
+async function speakLines(lines,onLine){for(let i=0;i<lines.length;i++){onLine?.(i);await speak(lines[i][1],lines[i][0]);await new Promise(r=>setTimeout(r,350))}onLine?.(-1)}
+const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ slow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h15a3 3 0 0 0 3-3v-1"/><path d="M5 17a6 6 0 0 1 12 0"/><circle cx="20" cy="11" r="1.5"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="34" height="34"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'};
+function audioBtns(text,g='m',big=false){return `<span class="audio"><button class="play ${big?'bigplay':''}" data-say="${esc(text)}" data-g="${g}" aria-label="Play audio">${IC.play}</button><button class="play sm slow" data-say="${esc(text)}" data-g="${g}" data-rate="0.6" aria-label="Replay slower">${IC.slow}</button></span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){speak(b.dataset.say,b.dataset.g||'m',+(b.dataset.rate||0.8))}
+ const r=e.target.closest('.reveal');if(r){const d=document.createElement('div');d.className='en';d.textContent=r.dataset.en;r.replaceWith(d)}});
+
+/* ---- speech recognition for speaking cards (optional) ---- */
+let dict=null,dictCb=null;
+function normalise(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z\s']/g,' ').replace(/'/g,' ').split(/\s+/).filter(Boolean)}
+function matchScore(said,target){const a=normalise(said),b=normalise(target);if(!b.length)return 0;let hit=0;const pool=a.slice();for(const w of b){const i=pool.indexOf(w);if(i>=0){hit++;pool.splice(i,1)}}return hit/b.length}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(onText,onState){
+ if(dict){let txt='',fin=false;const end=()=>{if(fin)return;fin=true;dictCb=null;onState('idle');onText(txt.trim()||null)};
+  dictCb={final:t=>{txt+=' '+t},state:st=>{if(st==='idle')end();else onState(st)}};
+  dict.start().catch(end);const tm=setTimeout(()=>dict.stop().catch(()=>{}),6000);return()=>{clearTimeout(tm);dict.stop().catch(()=>{})}}
+ if(SR){const r=new SR();r.lang='it-IT';r.interimResults=false;r.maxAlternatives=3;let done=false;
+  r.onresult=e=>{done=true;const alts=[...e.results[0]].map(a=>a.transcript);onText(alts.join(' | '))};
+  r.onerror=()=>{if(!done){done=true;onText(null)}};r.onend=()=>{onState('idle');if(!done)onText(null)};
+  try{r.start();onState('listening')}catch(e){onText(null)}return()=>r.stop()}
+ onText(null);return()=>{}}
+const canListen=()=>!!(dict||SR);
+
+/* =========================================================
+   UI helpers
+   ========================================================= */
+const $=s=>document.querySelector(s);
+let tab='today',pathView='path';
+function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:16px;right:16px;bottom:96px;max-width:560px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:700;z-index:20';document.body.appendChild(t)}
+ t.textContent=msg;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,4200)}
+function openOv(html){$('#ovw').innerHTML=html;$('#ov').classList.add('open');$('#ov').scrollTop=0;document.body.style.overflow='hidden'}
+function closeOv(){$('#ov').classList.remove('open');document.body.style.overflow='';if('speechSynthesis' in window)speechSynthesis.cancel();clearInterval(gameTimer);render()}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();scrollTo(0,0)});
+
+const MARK=`<svg aria-hidden="true" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#c4572f" stroke="#fffaf1" stroke-width="3"/><circle cx="42" cy="22" r="7" fill="#e9a23b"/><path d="M9 38c9-7 17-7 25-1s16 7 22-1" fill="none" stroke="#fffaf1" stroke-width="5" stroke-linecap="round"/><path d="M12 49c8-6 15-6 23-1s14 6 19 0" fill="none" stroke="#a9b86a" stroke-width="5" stroke-linecap="round"/></svg>`;
+const BRAND=`<div class="brand">${MARK}<span>Piano piano</span></div>`;
+const LAND=`<svg class="land" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="320" cy="44" r="26" fill="#e9a23b"/>
+<path d="M0 78 C60 50 110 60 170 70 S300 40 400 62 V120 H0Z" fill="#8a9548"/>
+<path d="M0 96 C70 74 140 90 210 84 S330 70 400 88 V120 H0Z" fill="#5f6b2d"/>
+<g fill="#3f4a1c"><path d="M60 92 q6-34 0-44 q-6 10 0 44z"/><path d="M74 94 q5-26 0-34 q-5 8 0 34z"/><path d="M262 86 q6-36 0-46 q-6 10 0 46z"/><path d="M276 88 q5-26 0-34 q-5 8 0 34z"/></g>
+<path d="M120 84 h40 v-16 l-20-12 -20 12z" fill="#f8f1e4"/><path d="M116 70 l24-15 24 15" fill="none" stroke="#a8441f" stroke-width="5"/><rect x="134" y="72" width="10" height="12" fill="#a8441f"/>
+<path d="M0 120 V108 C100 100 300 100 400 108 V120Z" fill="var(--bg)"/></svg>`;
+
+/* =========================================================
+   RENDER: tabs
+   ========================================================= */
+function render(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+ $('#tabs').style.display=S.onboarded?'':'none';
+ const app=$('#app');
+ if(!S.onboarded){app.innerHTML=welcome();bindWelcome();return}
+ app.innerHTML=tab==='today'?today():tab==='path'?(pathView==='path'?path():progress()):words();
+ bind();
+}
+
+function welcome(){return `<div class="hero">${BRAND}<h1>Ciao!<br>Let\u2019s start gently.</h1><p>Two-minute sessions, no streaks, no guilt. Italian, piano piano — little by little.</p>${LAND}</div>
+<div class="card"><h2>Where are you now?</h2><p>A 15-question check across listening, reading, words and grammar. It takes about 3 minutes and estimates each skill separately. Tap \u201cI don\u2019t know\u201d whenever you\u2019re unsure — guessing only muddies the picture.</p>
+<button class="btn wide" id="go-place">Take the placement check</button></div>
+<div class="card"><h3>Or skip it</h3><p class="muted">If you\u2019ve never spoken Italian, you can start at the very beginning of A1 straight away.</p><button class="btn ghost wide" id="go-skip">I\u2019m a complete beginner — start now</button></div>`}
+function bindWelcome(){$('#go-place').onclick=startPlacement;$('#go-skip').onclick=()=>{S.placement={listening:0,reading:0,vocabulary:0,grammar:0,speaking:0};S.onboarded=true;snapshot();save();render()}}
+
+function nextLesson(){return ORDER.find(id=>!S.lessonsDone[id]&&lvlIdx(LESSON[id].lvl)<=curIdx())}
+function gameOfDay(){return GAMES[Math.floor(today0()/DAY)%GAMES.length]}
+function metWords(){return Object.values(ITEMS).filter(i=>i.kind==='word'&&S.seen[i.id]&&allowed(i))}
+
+function today(){
+ const sw=sessionsThisWeek();const nl=nextLesson();const L=nl?LESSON[nl]:null;const g=gameOfDay();const met=metWords();
+ const pct=levelPct();
+ return `<div class="hero">${BRAND}<div class="row between"><span class="lvl">${S.level} · ${LEVEL_NAMES[S.level]} · ${pct}%</span><span class="lvl">${sw>=3?sw+' this week':sw+' of 3 this week'}</span></div>
+ <h1>${new Date().getHours()<17?'Buongiorno!':'Buonasera!'}</h1>
+ <button class="start" id="start">Start today<small>5 quick cards · about 2 minutes</small></button>${LAND}</div>
+ ${S.lastRec?`<div class="note">${esc(S.lastRec)}</div><p></p>`:''}
+ <div class="card"><div class="row between"><div><div class="kind">Today\u2019s game · 60 seconds</div><h3>${g.name}</h3><p class="muted" style="margin:0">${g.desc}</p></div></div>
+ <p></p>${met.length>=4?`<button class="btn olive wide" id="game">Play</button>`:`<p class="muted">Unlocks after your first session — it only uses words you\u2019ve already met.</p>`}</div>
+ <div class="card"><div class="row between"><h3 style="margin:0">This week</h3><div class="dots">${[0,1,2].map(i=>`<i class="${i<sw?'on':''}"></i>`).join('')}</div></div>
+ <p class="muted" style="margin:.5em 0 0">${sw>=3?'Goal met. Anything more is a bonus.':'A gentle goal of three short sessions. Any day works.'}</p></div>
+ ${L?`<div class="card"><div class="kind">Up next · ${L.lvl} · ${esc(UNIT[L.unit].title)}</div><h3>${esc(L.title)}</h3><p class="muted" style="margin:0">${esc(UNIT[L.unit].cando)}</p></div>`:''}
+ `}
+
+function path(){
+ const pct=levelPct();const unitsLvl=UNITS.filter(u=>u.lvl===S.level);const done=unitsLvl.filter(unitDone).length;
+ const nextL=LEVELS[curIdx()+1];const qp=S.quickPassed[S.level];
+ let h=`<div class="seg" role="group"><button aria-pressed="true" id="pv-path">Path</button><button aria-pressed="false" id="pv-prog">Progress</button></div>
+ <div class="card" style="background:var(--terra);color:var(--onterra);border:0"><div class="kind" style="color:var(--onterra)">You are here</div>
+ <h1 style="color:var(--onterra);margin:0">${S.level} <span style="font-size:.55em">${LEVEL_NAMES[S.level]}</span></h1>
+ <p>${pct}% through ${S.level}</p><div class="bar" style="background:rgba(255,250,241,.3)"><b style="width:${pct}%;background:var(--onterra)"></b></div>
+ ${nextL?`<p style="margin-top:12px"><b>To reach ${nextL}:</b></p><ul style="margin:0;padding-left:1.2em">
+ <li>Finish the ${unitsLvl.length||'—'} ${S.level} units (${done} done)</li><li>Pass the short ${S.level} check</li><li>Pass the full ${S.level} level test</li></ul>`:''}
+ ${unitsLvl.length?`<p></p><div class="row"><button class="btn" style="background:var(--onterra);color:var(--terra2)" id="quick">${qp?'Retake':'Take'} the ${S.level} check</button>${qp?`<button class="btn" style="background:var(--onterra);color:var(--terra2)" id="leveltest">${S.level} level test</button>`:''}</div>`:''}
+ </div>`;
+ for(const lv of LEVELS){const us=UNITS.filter(u=>u.lvl===lv);const li=lvlIdx(lv);
+  if(li<curIdx()){h+=`<h2>${lv} <span class="tag">Passed</span></h2>`;continue}
+  h+=`<h2 style="margin-top:22px">${lv} · ${LEVEL_NAMES[lv]} ${li>curIdx()?(us.length?'<span class="tag stretch">Stretch</span>':'<span class="tag">Later</span>'):''}</h2>`;
+  if(us.length){h+=us.map((u,i)=>{const p=unitPct(u);const d=unitDone(u);return `<div class="card"><button class="unit" data-unit="${u.id}"><span class="n ${d?'done':''}">${d?'\u2713':i+1}</span><span style="flex:1"><b>${esc(u.title)}</b> <span class="tag ${li>curIdx()?'stretch':''}">${u.lvl}${li>curIdx()?' · stretch':''}</span><br><span class="muted">${esc(u.cando)}</span><div class="bar" style="margin-top:8px"><b style="width:${p}%"></b></div></span></button></div>`}).join('')}
+  if(li>curIdx()&&ROADMAP[lv])h+=`<div class="card lock"><ul style="margin:0;padding-left:1.2em">${ROADMAP[lv].map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="muted small" style="margin:.6em 0 0">Can-do goals for ${lv}. Lessons for this level aren\u2019t built yet.</p></div>`;
+ }
+ return h}
+function unitPct(u){const ids=u.lessons.flatMap(l=>[...l.items,...l.gapIds,l.dId]);let t=0,n=0;for(const id of ids){for(const s of skillsFor(ITEMS[id])){t+=Math.min(srs(id,s).b,4)/4;n++}}return Math.round(t/n*100)}
+function unitDone(u){return u.lessons.every(l=>S.lessonsDone[l.id])}
+
+function progress(){
+ const est=Object.fromEntries(SKILLS.map(s=>[s,estimate(s)]));const overall=SKILLS.reduce((a,s)=>a+est[s],0)/SKILLS.length;
+ const ov=vLabel(overall);
+ const past=(()=>{const cut=Date.now()-21*DAY;const old=S.history.filter(h=>h.t<=cut);return old.length?{h:old[old.length-1],label:'a month ago'}:S.history.length>1?{h:S.history[0],label:'when you started'}:null})();
+ const topics=Object.entries(S.stats.topic).filter(([t,v])=>v.n>=3).map(([t,v])=>({t,acc:v.c/v.n,n:v.n})).sort((a,b)=>b.acc-a.acc);
+ const fmt=v=>{const l=vLabel(v);return `${l.lvl} · ${l.pct}%`};
+ let h=`<div class="seg" role="group"><button aria-pressed="false" id="pv-path">Path</button><button aria-pressed="true" id="pv-prog">Progress</button></div>
+ <div class="card"><div class="kind">Overall</div><h1 style="margin:0">${S.level}</h1><p class="muted">Level unlocked: ${S.level}. Estimated across skills: working on ${ov.lvl} (${ov.pct}% of the way).</p>
+ <div class="grid2"><div><div class="big"><b>${levelPct()}%</b></div><div class="muted">through ${S.level}</div></div><div><div class="big"><b>${wordsKnown()}</b></div><div class="muted">words known <span class="small">(${Object.values(ITEMS).filter(i=>i.kind==='word'&&S.seen[i.id]).length} met)</span></div></div>
+ <div><div class="big"><b>${sessionsThisWeek()}</b></div><div class="muted">sessions this week</div></div><div><div class="big"><b>${S.sessions.length}</b></div><div class="muted">sessions in total</div></div></div></div>
+ <div class="card"><h3>By skill</h3><p class="muted small">Shown as the CEFR level you\u2019re working on and how far through it you are.</p>
+ ${SKILLS.map(s=>{const l=vLabel(est[s]);return `<div class="sk"><span>${SKILL_LABEL[s]}</span><div class="bar"><b style="width:${l.pct}%"></b></div><span>${l.lvl} · ${l.pct}%</span></div>`}).join('')}
+ ${(S.placement&&!skillAttempts('speaking'))?'<p class="muted small">Speaking has no placement score yet — it builds as you do speaking cards.</p>':''}</div>
+ <div class="card"><h3>This week vs ${past?past.label:'last month'}</h3>${past?SKILLS.map(s=>{const a=past.h.sk[s]||0,b=est[s];const max=Math.max(1,Math.ceil(Math.max(a,b)));return `<div class="compare"><b>${SKILL_LABEL[s]}</b><div><div class="bar t" title="then"><b style="width:${a/max*100}%"></b></div><div class="bar" style="margin-top:3px"><b style="width:${b/max*100}%"></b></div></div><span></span><span class="muted small">${fmt(a)} \u2192 <b>${fmt(b)}</b></span></div>`}).join('')+'<p class="muted small">Terracotta = then, olive = now.</p>':'<p class="muted">Come back after a few sessions on different days to see this move.</p>'}</div>
+ <div class="card"><h3>Strong and weak spots</h3>${topics.length?`<ul class="clean">${topics.map(x=>`<li><span style="flex:1"><b>${TOPIC_LABEL[x.t]||x.t}</b> <span class="muted small">${S.level}</span></span><span class="tag ${x.acc<.6?'stretch':''}">${x.acc>=.8?'Strong':x.acc>=.6?'Getting there':'Needs work'}</span><span class="muted small">${Math.round(x.acc*100)}% of ${x.n}</span></li>`).join('')}</ul>`:'<p class="muted">Appears after a couple of sessions.</p>'}
+ ${SKILLS.filter(s=>S.stats.skill[s]?.n).map(s=>{const v=S.stats.skill[s];return `<div class="sk"><span>${SKILL_LABEL[s]}</span><div class="bar"><b style="width:${v.c/v.n*100}%"></b></div><span>${Math.round(v.c/v.n*100)}% right</span></div>`}).join('')}</div>
+ <div class="card"><h3>Tests</h3>${S.tests.length?`<ul class="clean">${S.tests.slice().reverse().map(t=>`<li><span style="flex:1"><b>${esc(t.name)}</b><br><span class="muted small">${new Date(t.t).toLocaleDateString()}</span></span><span>${esc(t.result)}</span></li>`).join('')}</ul>`:'<p class="muted">No tests yet.</p>'}</div>
+ <div class="card"><h3>Your data</h3><p class="muted small">Progress is saved in this browser${remote?' and in your private storage for this page':''}. To move it to another browser, copy the backup code and paste it there.</p>
+ <div class="row"><button class="btn ghost" id="bk-copy">Copy backup code</button><button class="btn ghost" id="bk-restore">Restore from code</button></div>
+ <div id="bk-area" hidden><p></p><textarea id="bk-text" rows="4" aria-label="Backup code"></textarea><p></p><button class="btn" id="bk-apply">Restore</button></div>
+ <p></p><button class="idk" id="reset">Start over from scratch</button></div>`;
+ return h}
+
+function words(){
+ const all=Object.values(ITEMS).filter(i=>i.kind==='word');
+ const due=all.filter(i=>allowed(i)&&S.seen[i.id]&&srs(i.id,'vocabulary').due<=Date.now()&&!mastered(i.id,'vocabulary'));
+ let h=`<h1>Words</h1><div class="card"><div class="row between"><div><div class="kind">Spaced repetition</div><h3 style="margin:0">${due.length} card${due.length===1?'':'s'} ready</h3><p class="muted" style="margin:0">${wordsKnown()} words known</p></div>
+ <button class="btn" id="fc-due" ${due.length?'':'disabled style="opacity:.5"'}>Review</button></div></div>`;
+ for(const lv of LEVELS){const lw=all.filter(i=>i.lvl===lv);if(!lw.length)continue;const st=lvlIdx(lv)>curIdx();
+  h+=`<h2 style="margin-top:20px">${lv} ${st?'<span class="tag stretch">Stretch</span>':''}</h2>`;
+  const topics=[...new Set(lw.map(i=>i.topic))];
+  h+=topics.map(t=>{const tw=lw.filter(i=>i.topic===t);const known=tw.filter(i=>srs(i.id,'vocabulary').b>=2).length;
+   return `<div class="card"><div class="row between"><div><b>${TOPIC_LABEL[t]}</b> <span class="tag ${st?'stretch':''}">${lv}</span><br><span class="muted small">${known} of ${tw.length} known</span></div><button class="btn ghost" data-deck="${lv}|${t}">Practise</button></div>
+   <details><summary class="muted small" style="margin-top:8px;cursor:pointer">See words</summary><ul class="clean">${tw.map(i=>`<li>${audioBtns(i.it).replace('class="play ','class="play sm ')}<span style="flex:1"><b>${esc(i.it)}</b><br><span class="en small">${esc(i.en)}</span></span>${mastered(i.id,'vocabulary')?'<span class="tag">Known</span>':''}</li>`).join('')}</ul></details></div>`}).join('');
+ }
+ return h}
+
+function bind(){
+ const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
+ on('start',()=>startSession());on('game',()=>startGame());
+ on('pv-path',()=>{pathView='path';render()});on('pv-prog',()=>{pathView='prog';render()});
+ on('quick',()=>startTest('quick'));on('leveltest',()=>startTest('level'));
+ on('fc-due',()=>startFlash(null));
+ document.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>startFlash(b.dataset.deck));
+ document.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>openUnit(b.dataset.unit));
+ on('bk-copy',async()=>{try{await navigator.clipboard.writeText(btoa(unescape(encodeURIComponent(JSON.stringify(S)))));toast('Backup code copied.')}catch(e){$('#bk-area').hidden=false;$('#bk-text').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('#bk-apply').hidden=true;toast('Copy the code from the box.')}});
+ on('bk-restore',()=>{$('#bk-area').hidden=false;$('#bk-apply').hidden=false;$('#bk-text').value='';$('#bk-text').focus()});
+ on('bk-apply',()=>{try{const r=JSON.parse(decodeURIComponent(escape(atob($('#bk-text').value.trim()))));if(r.v!==1)throw 0;S=Object.assign(blank(),r);save();toast('Progress restored.');render()}catch(e){toast('That code didn\u2019t work. Check it was copied in full.')}});
+ on('reset',()=>{openOv(`<div class="spacer"></div><h2>Start over?</h2><p>This clears all progress, test results and known words in this browser.</p><div class="row"><button class="btn" id="rs-yes">Yes, start over</button><button class="btn ghost" id="rs-no">Keep my progress</button></div><div class="spacer"></div>`);
+  $('#rs-yes').onclick=()=>{S=blank();save();tab='today';closeOv()};$('#rs-no').onclick=closeOv});
+}
+
+/* =========================================================
+   UNIT DETAIL
+   ========================================================= */
+function openUnit(uid){const u=UNIT[uid];const st=lvlIdx(u.lvl)>curIdx();
+ openOv(`<div class="top"><button class="x" id="cl" aria-label="Close">\u2715</button><span class="tag ${st?'stretch':''}">${u.lvl}${st?' · Stretch goal':''}</span></div>
+ <h1>${esc(u.title)}</h1><p><b>Can-do:</b> ${esc(u.cando)}</p>
+ ${u.lessons.map((l,i)=>`<div class="card"><div class="row between"><div class="kind">Lesson ${i+1} · ${u.lvl} ${S.lessonsDone[l.id]?'· done \u2713':''}</div></div><h3>${esc(l.title)}</h3>
+ <p class="muted small">${esc(l.dialogue.title)}</p><div class="bubbles" id="dl-${l.id}">${l.dialogue.lines.map((x,j)=>`<div class="bub ${j%2?'r':''}"><div class="it" style="font-size:1.05em">${esc(x[1])}</div>${enHTML(x[2],u.lvl)}</div>`).join('')}</div>
+ <button class="btn ghost" data-dlg="${l.id}">Play the conversation</button>
+ <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">Words in this lesson (${l.items.length})</summary><ul class="clean">${l.items.map(id=>{const w=ITEMS[id];return `<li>${audioBtns(w.it).replace('class="play ','class="play sm ')}<span style="flex:1"><b>${esc(w.it)}</b><br><span class="en small">${esc(w.en)}</span></span></li>`}).join('')}</ul></details>
+ <p></p><button class="btn wide" data-practise="${l.id}">Practise this lesson · 5 cards</button></div>`).join('')}`);
+ $('#cl').onclick=closeOv;
+ document.querySelectorAll('[data-dlg]').forEach(b=>b.onclick=()=>{const l=LESSON[b.dataset.dlg];const bs=document.querySelectorAll('#dl-'+l.id+' .bub');speakLines(l.dialogue.lines,i=>bs.forEach((x,j)=>x.classList.toggle('now',j===i)))});
+ document.querySelectorAll('[data-practise]').forEach(b=>b.onclick=()=>startSession({lesson:b.dataset.practise}));
+}
+
+/* =========================================================
+   SESSION BUILDER — 5 cards, adaptive
+   ========================================================= */
+let sess=null;
+function pool(skill,{lesson,topic,lvlOnly=true}={}){return Object.values(ITEMS).filter(i=>skillsFor(i).includes(skill)&&(lesson?i.lesson===lesson:allowed(i))&&(!topic||i.topic===topic))}
+/* choose an item for a skill: struggling first, then due, then current lesson, then gentle review */
+function choose(skill,used,opt={}){
+ const now=Date.now();const nl=opt.lesson||nextLesson();
+ let c=pool(skill,opt).filter(i=>!used.has(i.id));
+ if(opt.topic){const t=c.filter(i=>S.seen[i.id]||i.kind!=='word');if(t.length)c=t}
+ const seen=c.filter(i=>S.seen[i.id]);
+ const strug=seen.filter(i=>struggling(i.id,skill)&&srs(i.id,skill).due<=now);if(strug.length&&!opt.lesson)return pick(strug);
+ const due=seen.filter(i=>!mastered(i.id,skill)&&srs(i.id,skill).due<=now);
+ const lessonI=c.filter(i=>i.lesson===nl&&!mastered(i.id,skill));
+ if(opt.lesson&&lessonI.length)return pick(lessonI.filter(i=>S.seen[i.id]||i.kind!=='word').length?lessonI.filter(i=>S.seen[i.id]||i.kind!=='word'):lessonI);
+ if(due.length&&Math.random()<.65)return pick(due);
+ if(lessonI.length){const s2=lessonI.filter(i=>S.seen[i.id]||i.kind!=='word');const u2=lessonI.filter(i=>!s2.includes(i));return pick(s2.length&&(!u2.length||Math.random()<.5)?s2:u2)}
+ if(due.length)return pick(due);
+ const rest=c.filter(i=>!mastered(i.id,skill));return rest.length?pick(rest):c.length?pick(c):null}
+/* micro-check: quietly re-test something covered a while ago (incl. mastered items) */
+function microCheck(skill,used){const wk=Date.now()-5*DAY;const c=pool(skill).filter(i=>!used.has(i.id)&&S.seen[i.id]&&srs(i.id,skill).b>=2&&srs(i.id,skill).last<wk);return c.length?pick(c):null}
+function nextNewWord(lesson){const ids=lesson?LESSON[lesson].items:ORDER.filter(id=>!S.lessonsDone[id]&&lvlIdx(LESSON[id].lvl)<=curIdx()).flatMap(id=>LESSON[id].items);return ids.map(id=>ITEMS[id]).find(i=>!S.seen[i.id])||null}
+
+const TYPE_SKILL={newword:'vocabulary',listening:'listening',speaking:'speaking',gap:'grammar',convo:'reading'};
+function buildSession(opt={}){
+ const plan=opt.lesson?null:S.plan;const used=new Set();const cards=[];
+ let types=['newword','listening','speaking','gap','convo'];
+ if(plan?.lead){const t=Object.keys(TYPE_SKILL).find(x=>TYPE_SKILL[x]===plan.lead);
+  // replace the type of the strongest skill with a second card of the lead skill, and put lead cards first
+  const strongest=SKILLS.filter(s=>s!==plan.lead&&s!=='vocabulary').sort((a,b)=>estimate(b)-estimate(a))[0];
+  const st=Object.keys(TYPE_SKILL).find(x=>TYPE_SKILL[x]===strongest);types=types.filter(x=>x!==st&&x!==t);types=[t,t,...types]}
+ if(plan?.extraNew)types=['newword','newword','listening','speaking','convo'];
+ const topic=plan?.topics?.[0];
+ const lesson=opt.lesson;
+ let micro=!lesson&&S.sessions.length>=2;  // one quiet micro-check per session once there is history
+ for(const t of types){
+  if(t==='newword'){const w=nextNewWord(lesson);if(w){used.add(w.id);cards.push({t,id:w.id});continue}
+   const r=choose('vocabulary',used,{lesson,topic});if(r){used.add(r.id);cards.push({t:'recall',id:r.id})}continue}
+  const sk=TYPE_SKILL[t];
+  if(micro&&(t==='listening'||t==='gap')){const m=microCheck(sk,used);if(m){micro=false;used.add(m.id);cards.push({t,id:m.id,micro:true});continue}}
+  let it=null;
+  if(t==='convo'){const nl=lesson||nextLesson();const cand=pool('reading',{lesson,topic}).filter(i=>!used.has(i.id));
+   it=cand.find(i=>i.lesson===nl&&!mastered(i.id,'reading'))||choose('reading',used,{lesson,topic})}
+  else{const focusTopic=(topic&&cards.length<2)?topic:null;it=choose(sk,used,{lesson,topic:focusTopic})||choose(sk,used,{lesson})}
+  // first ever cards: make listening/speaking use the word just introduced
+  if(!it&&cards[0])it=ITEMS[cards[0].id];
+  if(it){used.add(it.id);cards.push({t,id:it.id})}}
+ return cards}
+
+function startSession(opt={}){
+ const cards=buildSession(opt);
+ if(!cards.length){toast('Nothing to practise yet.');return}
+ sess={cards,i:0,results:[],opt,started:Date.now(),planUsed:opt.lesson?null:S.plan};
+ showCard()}
+
+function showCard(){
+ const c=sess.cards[sess.i];if(!c)return endSession();
+ const it=ITEMS[c.id];const pr=Math.round(sess.i/sess.cards.length*100);
+ const head=`<div class="top"><button class="x" id="cl" aria-label="Close">\u2715</button><div class="prog"><b style="width:${pr}%"></b></div><span class="tag ${isStretch(it)?'stretch':''}">${it.lvl}${isStretch(it)?' · stretch':''}</span></div>`;
+ const R=CARD[c.t];openOv(head+R.html(it,c));$('#cl').onclick=()=>{if(sess.results.length)endSession(true);else{sess=null;closeOv()}};R.bind?.(it,c);
+ if(R.auto)setTimeout(()=>R.auto(it,c),250)}
+function nextBtn(label='Continue'){return `<div class="spacer"></div><button class="btn wide" id="next">${label}</button>`}
+function feedback(ok,txt){return `<div class="feedback ${ok?'good':'bad'}">${ok?'Esatto! ':'Not quite. '}${txt||''}</div>`}
+function advance(){sess.i++;save();showCard()}
+function mcq(container,correct,opts,onDone){
+ container.innerHTML=opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('');
+ container.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===correct;container.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===correct)x.classList.add('ok')});if(!ok)b.classList.add('no');onDone(ok)})}
+function distractors(it,field,n){const same=Object.values(ITEMS).filter(i=>i.kind==='word'&&i.id!==it.id&&allowed(i)&&i[field]!==it[field]);const t=shuffle(same.filter(i=>i.topic===it.topic));const o=shuffle(same.filter(i=>i.topic!==it.topic));return [...t,...o].slice(0,n).map(i=>i[field])}
+
+const CARD={
+ newword:{html:(it)=>`<div class="kind">New word</div><div class="spacer"></div><div class="center"><p>${audioBtns(it.it,'m',true)}</p><h1 style="font-size:clamp(30px,8vw,42px)">${esc(it.it)}</h1>${enHTML(it.en,it.lvl).replace('class="en"','class="en big"')}<p class="muted small">${TOPIC_LABEL[it.topic]} · ${it.lvl}</p></div>${nextBtn('Got it')}`,
+  auto:it=>speak(it.it),bind:it=>{$('#next').onclick=()=>{S.seen[it.id]=Date.now();grade(it.id,'vocabulary',true);advance()}}},
+ recall:{html:(it)=>`<div class="kind">Words</div><p>What does this mean?</p><div class="center"><p>${audioBtns(it.it)}</p><h1>${esc(it.it)}</h1></div><div class="opts" id="o"></div><div id="fb"></div>`,
+  auto:it=>speak(it.it),bind:it=>{const n=struggling(it.id,'vocabulary')?1:2;mcq($('#o'),it.en,shuffle([it.en,...distractors(it,'en',n)]),ok=>{grade(it.id,'vocabulary',ok);$('#fb').innerHTML=feedback(ok,ok?'':`It means \u201c${esc(it.en)}\u201d.`)+nextBtn();$('#next').onclick=advance})}},
+ listening:{html:(it)=>{const st=struggling(it.id,'listening');return `<div class="kind">Listening</div><p>Listen, then choose what you heard.</p><div class="center" style="margin:18px 0">${audioBtns(it.it,'m',true)}</div>${st?`<p class="center"><button class="idk" id="showit">Show me the Italian</button></p>`:''}<div class="opts" id="o"></div><div id="fb"></div>`},
+  auto:it=>speak(it.it),bind:it=>{const st=struggling(it.id,'listening');const sh=$('#showit');if(sh)sh.onclick=()=>{sh.outerHTML=`<span class="it">${esc(it.it)}</span>`};
+   mcq($('#o'),it.en,shuffle([it.en,...distractors(it,'en',st?1:2)]),ok=>{grade(it.id,'listening',ok);S.seen[it.id]=S.seen[it.id]||Date.now();$('#fb').innerHTML=feedback(ok,`<br><span class="it">${esc(it.it)}</span> = ${esc(it.en)}`)+nextBtn();$('#next').onclick=advance})}},
+ speaking:{html:(it)=>{const st=struggling(it.id,'speaking');const chunks=st?chunk(it.it):null;
+  return `<div class="kind">Speaking</div>${st?`<p>Let\u2019s take it in small steps. Listen and repeat each part out loud.</p>${chunks.map(c=>`<div class="row" style="margin:8px 0">${audioBtns(c).replace('class="play ','class="play sm ')}<span class="it">${esc(c)}</span></div>`).join('')}<p>Now the whole thing:</p>`:`<p>How do you say this in Italian? Say it out loud.</p>`}
+  <div class="card center"><div class="big"><b>${esc(it.en)}</b></div>${st?`<div class="it">${esc(it.it)}</div>`:''}</div>
+  <div class="center" id="sp">${canListen()?`<button class="mic" id="mic" aria-label="Speak">${IC.mic}</button><p class="muted small">Tap and speak. Or <button class="idk" id="selfr">just say it, then check</button></p>`:`<button class="btn olive" id="selfr">I\u2019ve said it — show me</button>`}</div><div id="fb"></div>`},
+  bind:it=>{const fb=$('#fb');
+   const reveal=(auto)=>{$('#sp').innerHTML='';fb.innerHTML=`<div class="card center"><p>${audioBtns(it.it,'m',true)}</p><div class="it">${esc(it.it)}</div></div>`+(auto||`<p class="center">Did you say it?</p><div class="grid2"><button class="btn olive" id="y">Yes, got it</button><button class="btn ghost" id="n">Not yet</button></div>`);speak(it.it);
+    const done=ok=>{grade(it.id,'speaking',ok);S.seen[it.id]=S.seen[it.id]||Date.now();advance()};const y=$('#y'),n=$('#n');if(y){y.onclick=()=>done(true);n.onclick=()=>done(false)}};
+   $('#selfr').onclick=()=>reveal();
+   const m=$('#mic');let stopL=null;if(m)m.onclick=()=>{if(stopL){stopL();stopL=null;return}m.classList.add('on');stopL=listen(txt=>{stopL=null;m.classList.remove('on');
+    if(txt==null){toast('Couldn\u2019t hear that — no problem, check yourself instead.');reveal();return}
+    const sc=Math.max(...txt.split(' | ').map(t=>matchScore(t,it.it)));const ok=sc>=.7;
+    reveal(`<p class="center muted">I heard: \u201c${esc(txt.split(' | ')[0])}\u201d</p>${feedback(ok,ok?'That sounded right.':'Close — listen and try once more next time.')}<div class="grid2"><button class="btn olive" id="y">${ok?'Continue':'I think I said it right'}</button><button class="btn ghost" id="n">${ok?'Actually, not quite':'Continue'}</button></div>`);
+    $('#y').onclick=()=>{grade(it.id,'speaking',true);advance()};$('#n').onclick=()=>{grade(it.id,'speaking',false);advance()}},st=>{if(st!=='listening')m.classList.remove('on')})}}},
+ gap:{html:(it)=>{const st=struggling(it.id,'grammar');return `<div class="kind">Fill the gap</div><div class="card"><div class="it">${esc(it.it).replace('___','<span class="gap" id="gp">?</span>')}</div>${enHTML(it.en,it.lvl)}${st?`<p class="muted small">Hint: it starts with \u201c${esc(it.ans[0])}\u201d.</p>`:''}</div><div class="opts" id="o"></div><div id="fb"></div>`},
+  bind:it=>{const st=struggling(it.id,'grammar');const opts=shuffle([it.ans,...(st?it.wrong.slice(0,1):it.wrong)]);
+   mcq($('#o'),it.ans,opts,ok=>{grade(it.id,'grammar',ok);S.seen[it.id]=Date.now();const full=it.it.replace('___',it.ans);$('#gp').textContent=it.ans;$('#fb').innerHTML=feedback(ok,`<br>${audioBtns(full)} <span class="it">${esc(full)}</span>`)+nextBtn();speak(full);$('#next').onclick=advance})}},
+ convo:{html:(it)=>`<div class="kind">Mini conversation · ${esc(it.title)}</div><p class="muted">Listen to the whole conversation, then answer.</p><div class="bubbles" id="bb">${it.lines.map((x,j)=>`<div class="bub ${j%2?'r':''}"><div style="font-weight:800">${esc(x[1])}</div>${enHTML(x[2],it.lvl)}</div>`).join('')}</div>
+  <div class="row"><button class="btn ghost" id="replay">${IC.play.replace('<svg','<svg width="20" height="20"')} Play again</button></div><div class="card" style="margin-top:12px"><b>${esc(it.q.p)}</b><div class="opts" id="o"></div></div><div id="fb"></div>`,
+  auto:it=>playConvo(it),bind:it=>{$('#replay').onclick=()=>playConvo(it);const opts=shuffle([it.q.a,...it.q.o]);
+   mcq($('#o'),it.q.a,opts,ok=>{grade(it.id,'reading',ok);S.seen[it.id]=Date.now();it.lines.length;markLessonProgress(it.lesson);$('#fb').innerHTML=feedback(ok,ok?'':`The answer was: ${esc(it.q.a)}.`)+nextBtn();$('#next').onclick=advance})}}
+};
+function playConvo(it){const bs=document.querySelectorAll('#bb .bub');speakLines(it.lines,i=>bs.forEach((x,j)=>x.classList.toggle('now',j===i)))}
+function chunk(s){const w=s.split(' ');if(w.length<3)return [s];const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')]}
+function markLessonProgress(lid){const l=LESSON[lid];if(!l)return;S.convoDone=S.convoDone||{};S.convoDone[lid]=1;
+ if(l.items.every(id=>S.seen[id])&&S.convoDone[lid]&&!S.lessonsDone[lid]){S.lessonsDone[lid]=Date.now();sess&&(sess.lessonDone=l.title)}}
+function checkLessons(){for(const lid of ORDER){const l=LESSON[lid];if(!S.lessonsDone[lid]&&l.items.every(id=>S.seen[id])&&S.convoDone?.[lid]){S.lessonsDone[lid]=Date.now();if(sess)sess.lessonDone=l.title}}}
+
+/* ---- end of session: one encouraging line + a plan the next session follows ---- */
+function endSession(early){
+ checkLessons();const r=sess.results;const right=r.filter(x=>x.ok).length;
+ S.sessions.push({t:Date.now(),n:r.length,right,lesson:sess.opt.lesson||null});
+ const {line,plan}=recommend(r);S.plan=plan;S.lastRec=line;snapshot();save();
+ const sw=sessionsThisWeek();
+ openOv(`<div class="spacer"></div><div class="center"><h1>${early?'Nice — every card counts.':right>=r.length-1?'Bravo!':'Ben fatto!'}</h1>
+ <p class="big">${right} of ${r.length} right</p>${sess.lessonDone?`<p class="note">Lesson complete: ${esc(sess.lessonDone)}</p>`:''}
+ <div class="card" style="text-align:left"><b>${esc(line)}</b></div>
+ <p class="muted">${sw>=3?'That\u2019s your three for the week. Anything more is a bonus.':`${sw} of 3 gentle sessions this week.`}</p></div>
+ <div class="spacer"></div><div class="grid2"><button class="btn" id="again">One more</button><button class="btn ghost" id="done">Done</button></div>`);
+ sess=null;$('#again').onclick=()=>startSession();$('#done').onclick=closeOv}
+
+function recommend(r){
+ const est=Object.fromEntries(SKILLS.map(s=>[s,estimate(s)]));
+ // 1) a topic tripped you up this session → bring it back first, in smaller steps
+ const wrongT={};r.filter(x=>!x.ok&&x.topic).forEach(x=>wrongT[x.topic]=(wrongT[x.topic]||0)+1);
+ const tough=Object.entries(wrongT).sort((a,b)=>b[1]-a[1])[0];
+ if(tough&&tough[1]>=2)return {line:`${TOPIC_LABEL[tough[0]]} tripped you up a little, so next time starts with those again, in smaller steps.`,plan:{topics:[tough[0]]}};
+ // 2) a gap between skills → lead with the weaker one
+ const sk=['listening','speaking','reading','grammar'];const sorted=sk.slice().sort((a,b)=>est[a]-est[b]);const lo=sorted[0],hi=sorted[sorted.length-1];
+ const wrongSk=r.find(x=>!x.ok)?.skill;
+ if(est[hi]-est[lo]>=0.08)return {line:`Your ${SKILL_LABEL[hi].toLowerCase()} is ahead of your ${SKILL_LABEL[lo].toLowerCase()}, so next time starts with two ${SKILL_LABEL[lo].toLowerCase()} cards.`,plan:{lead:lo}};
+ if(wrongSk&&wrongSk!=='vocabulary')return {line:`Good work. One ${SKILL_LABEL[wrongSk].toLowerCase()} card slipped, so next time opens with two more of those.`,plan:{lead:wrongSk}};
+ if(r.length&&r.every(x=>x.ok))return {line:'Everything right — next time brings two new words instead of one.',plan:{extraNew:true}};
+ return {line:'Nice and steady. Next time picks up where you left off.',plan:null}}
+
+/* =========================================================
+   PLACEMENT TEST
+   ========================================================= */
+let pt=null;
+function startPlacement(){pt={i:0,ans:[]};showPlace()}
+function showPlace(){const q=PLACEMENT[pt.i];if(!q)return endPlacement();
+ openOv(`<div class="top"><button class="x" id="cl" aria-label="Close">\u2715</button><div class="prog"><b style="width:${pt.i/PLACEMENT.length*100}%"></b></div><span class="muted small">${pt.i+1}/${PLACEMENT.length}</span></div>
+ <div class="kind">${SKILL_LABEL[q.s]}</div><h3>${esc(q.p)}</h3>
+ ${q.audio?`<div class="center" style="margin:16px 0">${audioBtns(q.audio,'f',true)}</div>`:''}
+ ${q.text?`<div class="card"><div class="it">${esc(q.text)}</div></div>`:''}
+ ${q.it?`<div class="card center"><div class="it">${esc(q.it).replace('___','<span class="gap">?</span>')}</div></div>`:''}
+ <div class="opts" id="o"></div><p class="center"><button class="idk" id="idk">I don\u2019t know</button></p>`);
+ $('#cl').onclick=()=>{pt=null;closeOv()};
+ if(q.audio)setTimeout(()=>speak(q.audio,'f'),300);
+ const o=$('#o');o.innerHTML=shuffle([q.a,...q.o]).map(x=>`<button class="opt" data-o="${esc(x)}">${esc(x)}</button>`).join('');
+ o.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pt.ans.push(b.dataset.o===q.a);pt.i++;showPlace()});
+ $('#idk').onclick=()=>{pt.ans.push(false);pt.i++;showPlace()}}
+function endPlacement(){
+ const res={};for(const s of ['listening','reading','vocabulary','grammar']){const qs=PLACEMENT.map((q,i)=>({q,ok:pt.ans[i]})).filter(x=>x.q.s===s).sort((a,b)=>lvlIdx(a.q.l)-lvlIdx(b.q.l));
+  // walk up the levels: partial credit inside a level, stop at the first level not fully right
+  let v=0;for(const l of [...new Set(qs.map(x=>x.q.l))]){const g=qs.filter(x=>x.q.l===l);const f=g.filter(x=>x.ok).length/g.length;if(!f)break;v=lvlIdx(l)+0.3+0.5*f;if(f<1)break}
+  res[s]=Math.min(v,PLACE_MAX[s])}
+ res.speaking=Math.min(res.listening,res.vocabulary)*0.6;
+ S.placement=res;S.onboarded=true;S.tests.push({t:Date.now(),name:'Placement check',result:['listening','reading','vocabulary','grammar'].map(s=>SKILL_LABEL[s][0]+':'+vLabel(res[s]).lvl).join(' ')});
+ snapshot();save();pt=null;
+ const anyAbove=Object.values(res).some(v=>v>=1);
+ openOv(`<h1>Your starting point</h1><p>Here\u2019s a first estimate per skill. It updates quietly as you practise.</p>
+ <div class="card">${['listening','reading','vocabulary','grammar','speaking'].map(s=>{const l=vLabel(res[s]);return `<div class="sk"><span>${SKILL_LABEL[s]}</span><div class="bar"><b style="width:${l.pct}%"></b></div><span>${l.lvl} · ${l.pct}%</span></div>`}).join('')}
+ <p class="muted small">Speaking is estimated from listening and vocabulary until you\u2019ve done some speaking cards.</p></div>
+ <p>${anyAbove?'Some skills are already beyond the start of A1. You\u2019ll still begin at A1 so nothing is missed, and you can take the A1 check early from the Path tab.':'A1 is exactly the right place to start. Everything from here is built for you.'}</p>
+ <div class="spacer"></div><button class="btn wide" id="go">Start my first session</button><p></p><button class="btn ghost wide" id="later">Later</button>`);
+ $('#go').onclick=()=>{render();startSession()};$('#later').onclick=closeOv}
+
+/* =========================================================
+   LEVEL CHECK (short) and LEVEL TEST (full)
+   ========================================================= */
+let tst=null;
+function makeQ(skill,it){
+ if(skill==='listening')return {skill,it,audio:it.it,p:'What did you hear?',a:it.en,o:distractors(it,'en',2)};
+ if(skill==='vocabulary')return {skill,it,show:it.it,p:'What does this mean?',a:it.en,o:distractors(it,'en',2)};
+ if(skill==='speaking')return {skill,it,show:it.en,p:'Which would you say?',a:it.it,o:distractors(it,'it',2)};
+ if(skill==='grammar')return {skill,it,show:it.it.replace('___','<gap>'),p:'Choose the missing word.',a:it.ans,o:it.wrong};
+ if(skill==='reading')return {skill,it,dialog:it,p:it.q.p,a:it.q.a,o:it.q.o}}
+function startTest(kind){
+ const lvl=S.level;const its=levelItems(lvl);const words=shuffle(its.filter(i=>i.kind==='word')),gaps=shuffle(its.filter(i=>i.kind==='gap')),dl=shuffle(its.filter(i=>i.kind==='dialogue'));
+ if(!its.length){toast('No test for this level yet.');return}
+ const per=kind==='quick'?{listening:2,vocabulary:2,speaking:1,grammar:2,reading:1}:{listening:4,vocabulary:4,speaking:4,grammar:4,reading:4};
+ const qs=[];let wi=0;for(const s of SKILLS){for(let n=0;n<per[s];n++){const it=s==='grammar'?gaps[n]:s==='reading'?dl[n]:words[wi++];if(it)qs.push(makeQ(s,it))}}
+ tst={kind,lvl,qs:shuffle(qs),i:0,ans:[]};showTest()}
+function showTest(){const q=tst.qs[tst.i];if(!q)return endTest();
+ openOv(`<div class="top"><button class="x" id="cl" aria-label="Close">\u2715</button><div class="prog"><b style="width:${tst.i/tst.qs.length*100}%"></b></div><span class="tag">${tst.lvl}</span></div>
+ <div class="kind">${tst.kind==='quick'?tst.lvl+' check':tst.lvl+' level test'} · ${SKILL_LABEL[q.skill]}</div><h3>${esc(q.p)}</h3>
+ ${q.audio?`<div class="center" style="margin:16px 0">${audioBtns(q.audio,'m',true)}</div>`:''}
+ ${q.show?`<div class="card center"><div class="it">${esc(q.show).replace('&lt;gap&gt;','<span class="gap">?</span>')}</div></div>`:''}
+ ${q.dialog?`<div class="bubbles">${q.dialog.lines.map((x,j)=>`<div class="bub ${j%2?'r':''}"><b>${esc(x[1])}</b></div>`).join('')}</div>`:''}
+ <div class="opts" id="o"></div><p class="center"><button class="idk" id="idk">I don\u2019t know</button></p>`);
+ $('#cl').onclick=()=>{tst=null;closeOv()};if(q.audio)setTimeout(()=>speak(q.audio),300);
+ const o=$('#o');o.innerHTML=shuffle([q.a,...q.o]).map(x=>`<button class="opt" data-o="${esc(x)}">${esc(x)}</button>`).join('');
+ const ans=ok=>{tst.ans.push(ok);grade(q.it.id,q.skill,ok);tst.i++;showTest()};
+ o.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ans(b.dataset.o===q.a));$('#idk').onclick=()=>ans(false)}
+function endTest(){
+ const {kind,lvl,qs,ans}=tst;const right=ans.filter(Boolean).length,n=qs.length;const pct=right/n;
+ const bySkill={};qs.forEach((q,i)=>{(bySkill[q.skill]??={c:0,n:0}).n++;if(ans[i])bySkill[q.skill].c++});
+ const weakSk=Object.entries(bySkill).filter(([s,v])=>v.c/v.n<.5).map(([s])=>s);
+ const wrong=qs.filter((q,i)=>!ans[i]);const wrongTopics={};wrong.forEach(q=>{const t=q.it.topic;(wrongTopics[t]??=[]).push(q)});
+ let pass;
+ if(kind==='quick'){pass=pct>=.75;if(pass)S.quickPassed[lvl]=Date.now()}
+ else{pass=pct>=.75&&!weakSk.length;if(pass){const ni=lvlIdx(lvl)+1;if(ni<LEVELS.length)S.level=LEVELS[ni]}}
+ S.tests.push({t:Date.now(),name:(kind==='quick'?lvl+' check':lvl+' level test'),result:`${right}/${n} · ${pass?'passed':'not yet'}`});
+ if(!pass)S.plan={topics:Object.keys(wrongTopics).sort((a,b)=>wrongTopics[b].length-wrongTopics[a].length)};
+ snapshot();save();tst=null;
+ const list=Object.entries(wrongTopics).map(([t,qq])=>`<li><b>${TOPIC_LABEL[t]}</b>: ${[...new Set(qq.map(q=>q.it.kind==='dialogue'?'the conversation \u201c'+q.it.title+'\u201d':'\u201c'+q.it.it+'\u201d'))].slice(0,3).map(esc).join(', ')} <span class="muted small">(${[...new Set(qq.map(q=>SKILL_LABEL[q.skill].toLowerCase()))].join(', ')})</span></li>`).join('');
+ openOv(`<div class="spacer"></div><h1>${pass?(kind==='quick'?'Ready for the test!':`${lvl} passed!`):'Not quite yet'}</h1><p class="big">${right} of ${n}</p>
+ ${pass?(kind==='quick'?`<p>You passed the ${lvl} check. The full ${lvl} level test is now open on the Path tab.</p>`:`<p>${LEVELS[lvlIdx(lvl)+1]?`You\u2019ve unlocked <b>${LEVELS[lvlIdx(lvl)+1]}</b>. English will start to fade as you go.`:'That\u2019s the top of the scale.'}</p>`)
+ :`<p>To pass you need ${kind==='quick'?'6 of 8':'15 of 20 and at least half right in every skill'}. Practise these, then retake:</p><ul>${list}</ul>${weakSk.length?`<p class="muted">Skills below half: ${weakSk.map(s=>SKILL_LABEL[s]).join(', ')}.</p>`:''}<p class="muted">Your next session will start with exactly these.</p>`}
+ <div class="spacer"></div><button class="btn wide" id="ok">${pass?'Lovely':'Practise these now'}</button><p></p><button class="btn ghost wide" id="ok2">Close</button>`);
+ $('#ok').onclick=()=>{if(pass)closeOv();else{render();startSession()}};$('#ok2').onclick=closeOv}
+
+/* =========================================================
+   FLASHCARDS (Words tab)
+   ========================================================= */
+let fc=null;
+function startFlash(deck){let its=Object.values(ITEMS).filter(i=>i.kind==='word');
+ if(deck){const [lv,t]=deck.split('|');its=its.filter(i=>i.lvl===lv&&i.topic===t);its=its.slice().sort((a,b)=>srs(a.id,'vocabulary').due-srs(b.id,'vocabulary').due).slice(0,10)}
+ else its=its.filter(i=>allowed(i)&&S.seen[i.id]&&srs(i.id,'vocabulary').due<=Date.now()&&!mastered(i.id,'vocabulary')).slice(0,15);
+ fc={its:shuffle(its),i:0,again:[]};showFlash()}
+function showFlash(){const it=fc.its[fc.i];if(!it){save();openOv(`<div class="spacer"></div><div class="center"><h1>Fatto!</h1><p>Cards you found tricky will come back sooner. The ones you know will space out.</p></div><div class="spacer"></div><button class="btn wide" id="ok">Done</button>`);$('#ok').onclick=closeOv;return}
+ const st=isStretch(it);
+ openOv(`<div class="top"><button class="x" id="cl" aria-label="Close">\u2715</button><div class="prog"><b style="width:${fc.i/fc.its.length*100}%"></b></div><span class="tag ${st?'stretch':''}">${it.lvl}${st?' · stretch':''}</span></div>
+ <div class="card flash"><p>${audioBtns(it.it,'m',true)}</p><h1>${esc(it.it)}</h1><div id="back" hidden><div class="en big">${esc(it.en)}</div></div></div>
+ <div id="ctl"><button class="btn wide" id="flip">Show meaning</button></div>`);
+ $('#cl').onclick=()=>{save();closeOv()};speak(it.it);
+ $('#flip').onclick=()=>{$('#back').hidden=false;$('#ctl').innerHTML=`<div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="btn ghost" data-g="0">Again</button><button class="btn olive" data-g="1">Good</button><button class="btn" data-g="2">Easy</button></div>`;
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;S.seen[it.id]=S.seen[it.id]||Date.now();grade(it.id,'vocabulary',g>0,g===2?2:1);if(g===0)fc.its.push(it);fc.i++;showFlash()})}}
+
+/* =========================================================
+   DAILY GAMES (60 s, only words already met)
+   ========================================================= */
+let gameTimer=null;
+const GAMES=[
+ {id:'pairs',name:'Coppie',desc:'Match Italian words to their meanings, as many pairs as you can.'},
+ {id:'tf',name:'Vero o falso',desc:'Is the translation right? Tap fast.'},
+ {id:'ear',name:'Orecchio',desc:'Hear a word, tap its meaning.'},
+ {id:'order',name:'In ordine',desc:'Put the words of a phrase in the right order.'}
+];
+function startGame(){const g=gameOfDay();const met=metWords();if(met.length<4){toast('Meet a few more words first.');return}
+ const st={score:0,left:60,g};
+ const shell=body=>`<div class="top"><button class="x" id="cl" aria-label="Close">\u2715</button><div class="spacer"></div><span class="timer" id="tm">60</span></div><div class="kind">Today\u2019s game · ${g.name}</div><p class="muted">${g.desc} <b id="sc">Score 0</b></p><div id="gb">${body}</div>`;
+ openOv(shell(''));$('#cl').onclick=closeOv;
+ const bump=()=>{st.score++;$('#sc').textContent='Score '+st.score};
+ const miss=it=>{if(it){const s=srs(it.id,'vocabulary');S.srs[k(it.id,'vocabulary')]={...s,due:Date.now()}}};
+ clearInterval(gameTimer);gameTimer=setInterval(()=>{st.left--;const t=$('#tm');if(t)t.textContent=st.left;if(st.left<=0){clearInterval(gameTimer);finish()}},1000);
+ function finish(){S.games.push({t:Date.now(),g:g.id,score:st.score});save();$('#gb').innerHTML=`<div class="center card"><h2>Tempo!</h2><p class="big">Score: <b>${st.score}</b></p><p class="muted">${bestMsg()}</p><button class="btn" id="gd">Done</button></div>`;$('#gd').onclick=closeOv}
+ function bestMsg(){const prev=S.games.filter(x=>x.g===g.id).slice(0,-1).map(x=>x.score);return prev.length&&st.score>Math.max(...prev)?'A new best for this game.':'Nice. A different game tomorrow.'}
+ const R={
+  pairs(){const set=shuffle(met).slice(0,5);const tiles=shuffle([...set.map(i=>({id:i.id,t:i.it,s:'it'})),...set.map(i=>({id:i.id,t:i.en,s:'en'}))]);let sel=null,left=set.length;
+   $('#gb').innerHTML=`<div class="grid2">${tiles.map((x,n)=>`<button class="tile" data-n="${n}">${esc(x.t)}</button>`).join('')}</div>`;
+   document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const x=tiles[+b.dataset.n];if(x.s==='it')speak(x.t);
+    if(!sel){sel={x,b};b.classList.add('sel');return}if(sel.b===b){b.classList.remove('sel');sel=null;return}
+    if(sel.x.id===x.id&&sel.x.s!==x.s){sel.b.classList.add('gone');b.classList.add('gone');bump();left--;sel=null;if(!left)R.pairs()}
+    else{const ob=sel.b;ob.classList.remove('sel');b.classList.add('wrong');ob.classList.add('wrong');miss(ITEMS[x.id]);setTimeout(()=>{b.classList.remove('wrong');ob.classList.remove('wrong')},400);sel=null}})},
+  tf(){const it=pick(met);const truth=Math.random()<.5;const en=truth?it.en:(distractors(it,'en',1)[0]||it.en);const real=en===it.en;
+   $('#gb').innerHTML=`<div class="card center flash"><h1>${esc(it.it)}</h1><p class="big">= ${esc(en)}?</p></div><div class="grid2"><button class="btn olive" id="v">Vero</button><button class="btn" id="f">Falso</button></div>`;
+   const a=ans=>{if(ans===real)bump();else miss(it);R.tf()};$('#v').onclick=()=>a(true);$('#f').onclick=()=>a(false)},
+  ear(){const it=pick(met);const opts=shuffle([it.en,...distractors(it,'en',3)]);
+   $('#gb').innerHTML=`<div class="center" style="margin:14px 0">${audioBtns(it.it,'m',true)}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;speak(it.it);
+   document.querySelectorAll('#gb .opt').forEach(b=>b.onclick=()=>{if(b.dataset.o===it.en)bump();else miss(it);R.ear()})},
+  order(){const ph=met.filter(i=>i.it.split(' ').length>=3);if(!ph.length){R.tf();return}const it=pick(ph);const w=it.it.split(' ');let sh=shuffle(w.map((x,n)=>({x,n})));if(w.length>1&&sh.every((o,i)=>o.n===i))sh=sh.reverse();const out=[];
+   const draw=()=>{$('#gb').innerHTML=`<div class="card"><div class="en">${esc(it.en)}</div><p class="it" style="min-height:1.6em">${out.map(o=>esc(o.x)).join(' ')}</p></div><div class="row">${sh.map((o,n)=>`<button class="chip ${out.includes(o)?'used':''}" data-n="${n}" ${out.includes(o)?'disabled':''}>${esc(o.x)}</button>`).join('')}</div><p></p><button class="idk" id="clr">Clear</button>`;
+    document.querySelectorAll('#gb .chip').forEach(b=>b.onclick=()=>{out.push(sh[+b.dataset.n]);if(out.length===w.length){if(out.map(o=>o.x).join(' ')===it.it){bump();speak(it.it)}else miss(it);R.order()}else draw()});$('#clr').onclick=()=>{out.length=0;draw()}};draw()}
+ };
+ R[g.id]()}
+
+/* ---- boot ---- */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+render();
+(async()=>{try{if(window.claude?.use){tts=await claude.use('tts');dict=await claude.use('dictation');if(dict){dict.onFinal(({text})=>dictCb?.final(text));dict.onState(({state})=>dictCb?.state(state))}}}catch(e){}})();
+initRemote();
+}
+</script>
+</body>
+</html>
